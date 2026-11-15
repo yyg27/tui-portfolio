@@ -103,6 +103,55 @@
     align-items: center;
 }
 
+.themeTabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 4px;
+    flex-shrink: 0;
+}
+
+.themeTab {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.themeTabActive {
+    color: var(--accent);
+}
+
+/* collapsed sidebar: a black or white dot instead of the word */
+.themeTabDot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    opacity: 0.4;
+}
+
+.themeTabActive .themeTabDot {
+    opacity: 1;
+}
+
+.dark {
+    background-color: #000;
+    border: 2px solid #fff;
+}
+
+.light {
+    background-color: #fff;
+    border: 2px solid #000;
+}
+
 .themeList {
     display: flex;
     flex-direction: column;

@@ -141,29 +141,19 @@ export default function Sidebar({ currentPage, isCollapsed, onToggleCollapse }: 
                         {currentThemesList.map(renderThemeBtn)}
                     </div>
                     
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '8px', borderTop: '1px solid var(--border)', paddingTop: '4px', flexShrink: 0 }}>
-                        <button 
-                            onClick={() => setThemeTab('dark')}
-                            style={{ background: 'none', border: 'none', color: themeTab === 'dark' ? 'var(--accent)' : 'var(--muted)', cursor: 'pointer', fontFamily: 'monospace', fontSize: '0.8rem', fontWeight: 'bold', display: 'flex', alignItems: 'center' }}
-                            title="Dark Themes"
-                        >
-                            {isCollapsed ? (
-                                <span style={{ display: 'inline-block', width: '14px', height: '14px', borderRadius: '50%', backgroundColor: '#000', border: '2px solid #fff', opacity: themeTab === 'dark' ? 1 : 0.4 }} />
-                            ) : (
-                                themeTab === 'dark' ? '[DARK]' : 'DARK'
-                            )}
-                        </button>
-                        <button 
-                            onClick={() => setThemeTab('light')}
-                            style={{ background: 'none', border: 'none', color: themeTab === 'light' ? 'var(--accent)' : 'var(--muted)', cursor: 'pointer', fontFamily: 'monospace', fontSize: '0.8rem', fontWeight: 'bold', display: 'flex', alignItems: 'center' }}
-                            title="Light Themes"
-                        >
-                            {isCollapsed ? (
-                                <span style={{ display: 'inline-block', width: '14px', height: '14px', borderRadius: '50%', backgroundColor: '#fff', border: '2px solid #000', opacity: themeTab === 'light' ? 1 : 0.4 }} />
-                            ) : (
-                                themeTab === 'light' ? '[LIGHT]' : 'LIGHT'
-                            )}
-                        </button>
+                    <div className={styles.themeTabs}>
+                        {(['dark', 'light'] as const).map(kind => (
+                            <button
+                                key={kind}
+                                onClick={() => setThemeTab(kind)}
+                                className={`${styles.themeTab} ${themeTab === kind ? styles.themeTabActive : ''}`}
+                                title={kind === 'dark' ? "Dark Themes" : "Light Themes"}
+                            >
+                                {isCollapsed
+                                    ? <span className={`${styles.themeTabDot} ${styles[kind]}`} />
+                                    : themeTab === kind ? `[${kind.toUpperCase()}]` : kind.toUpperCase()}
+                            </button>
+                        ))}
                     </div>
                 </div>
             )}
