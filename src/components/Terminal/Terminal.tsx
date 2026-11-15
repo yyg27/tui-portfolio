@@ -57,7 +57,7 @@ export default function Terminal() {
                 setOutput(`[ERR] Unknown theme '${themeName}'. Valid: ${validThemes.join(", ")}`);
             }
         } else if (cmd === "neofetch") {
-            setOutput(NEOFETCH);
+            setOutput(`${NEOFETCH}\nTheme: ${document.documentElement.getAttribute("data-theme")}`);
         } else if (cmd === "whoami") {
             setOutput(`yyg27 (${systemInfo[0].value})`);
         } else if (Object.hasOwn(links, cmd)) {

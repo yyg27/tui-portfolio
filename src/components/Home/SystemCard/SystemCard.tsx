@@ -1,8 +1,20 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import styles from "./SystemCard.module.css";
 import { systemInfo } from "../../../data/system.data";
 
+// neofetch's colour row, drawn from the current theme so it changes with it
+const PALETTE = ["--background", "--surface", "--border", "--muted", "--text", "--heading", "--accent", "--accent-2, var(--accent)"];
+
+// the sidebar menu and the /theme command both set this attribute
+const watchTheme = (onChange: () => void) => {
+    const observer = new MutationObserver(onChange);
+    observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+};
+const currentTheme = () => document.documentElement.getAttribute("data-theme") ?? "";
+
 export default function SystemCard() {
+    const theme = useSyncExternalStore(watchTheme, currentTheme);
     const [asciiPortrait, setAsciiPortrait] = useState("Loading portrait...");
     const portraitRef = useRef<HTMLDivElement>(null);
 
@@ -44,6 +56,16 @@ export default function SystemCard() {
                             <span className={styles.value}>{info.value}</span>
                         </div>
                     ))}
+                    {theme && (
+                        <div className={styles.infoRow}>
+                            <span className={styles.label}>Theme:</span>
+                            <span className={styles.value}>{theme}</span>
+                        </div>
+                    )}
+                </div>
+
+                <div className={styles.palette} aria-hidden="true">
+                    {PALETTE.map(v => <span key={v} style={{ background: `var(${v})` }} />)}
                 </div>
             </div>
         </section>

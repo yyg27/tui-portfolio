@@ -23,6 +23,10 @@ export const systemInfo = [
         value: "Adana, Turkey",
     },
     {
+        label: "Spoken",
+        value: "Turkish, English",
+    },
+    {
         label: "OS",
         value: "Arch-based Linux, Debian-based Linux",
     },
