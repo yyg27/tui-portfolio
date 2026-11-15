@@ -3,6 +3,7 @@ import styles from "./HeroCard.module.css";
 import { socialLinks } from "../../../data/social.data";
 import Icon from "../../Icon/Icon";
 import { readStorage, writeStorage } from "../../../utils/storage";
+import { skipIntro } from "../../../utils/motion";
 
 
 export default function HeroCard() {
@@ -11,7 +12,7 @@ export default function HeroCard() {
     const fullText = title + desc;
 
     const [textLen, setTextLen] = useState(() => {
-        const skip = readStorage("heroAnimated", "sessionStorage") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const skip = readStorage("heroAnimated", "sessionStorage") || skipIntro;
         return skip ? fullText.length : 0;
     });
 

@@ -1,6 +1,7 @@
 import { useState, useEffect, type ReactNode } from "react";
 import "./App.css";
 import { readStorage, writeStorage } from "./utils/storage";
+import { skipIntro } from "./utils/motion";
 
 import Sidebar from './components/Sidebar/Sidebar';
 import Home from "./components/Home/Home";
@@ -25,9 +26,9 @@ const pageFromPath = () => window.location.pathname.replace(/^\/+|\/+$/g, "").to
 
 function App() {
   const [showSidebar, setShowSidebar] = useState(true);
-  // boot animation once per browser session, never with reduced motion
+  // boot animation once per browser session, never with reduced motion or for bots
   const [showBoot, setShowBoot] = useState(() =>
-    !readStorage("booted", "sessionStorage") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    !readStorage("booted", "sessionStorage") && !skipIntro
   );
   const finishBoot = () => {
     writeStorage("booted", "true", "sessionStorage");
