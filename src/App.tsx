@@ -130,6 +130,15 @@ function App() {
                     aria-label="Toggle /help in terminal"
                 />
             </div>
+            {/* phones: the dots are too small to hit one by one and there is no terminal, so all three are one tab bar toggle */}
+            <button
+                className="windowControlsMobile"
+                onClick={() => setShowSidebar(s => !s)}
+                title={showSidebar ? "Hide tab bar" : "Show tab bar"}
+                aria-label="Toggle tab bar"
+            >
+                {['#ff5f56', '#ffbd2e', '#27c93f'].map(color => <span key={color} className="windowDot" style={{ color }} />)}
+            </button>
             <div>
                 <span style={{ color: 'var(--accent)' }}>~</span> /{currentPage}
             </div>

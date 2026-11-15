@@ -56,6 +56,10 @@ main.main::-webkit-scrollbar-thumb {
     padding: 0;
 }
 
+.windowControlsMobile {
+    display: none;
+}
+
 /* phones scroll the page itself, not <main>: mobile Safari only shrinks its address bar when the window scrolls */
 @media (max-width: 768px) {
     .App {
@@ -77,5 +81,18 @@ main.main::-webkit-scrollbar-thumb {
     }
     main {
         overflow-y: visible;
+    }
+    .windowControls {
+        display: none;
+    }
+    /* padding grows the tap area, the negative margin keeps the dots where they were */
+    .windowControlsMobile {
+        display: flex;
+        gap: 10px;
+        padding: 12px;
+        margin: -12px;
+        background: none;
+        border: none;
+        cursor: pointer;
     }
 }
