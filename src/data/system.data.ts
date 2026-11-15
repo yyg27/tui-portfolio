@@ -26,7 +26,7 @@ export const systemInfo = [
     },
     {
         label: "Languages",
-        value: "C, C++, C#, Python, JavaScript, TypeScript, Bash",
+        value: "C, C#, Python, JavaScript, TypeScript, PHP, Bash",
     },
     {
         label: "Frontend",
@@ -34,7 +34,7 @@ export const systemInfo = [
     },
     {
         label: "Backend",
-        value: "Node.js, Express, NestJS, Prisma",
+        value: "Node.js, Express, NestJS, Laravel, FastAPI, Prisma, Drizzle",
     },
     {
         label: "Database",
@@ -42,7 +42,7 @@ export const systemInfo = [
     },
     {
         label: "AI & Robotics",
-        value: "PyTorch, Hugging Face, LangChain, ROS",
+        value: "PyTorch, Hugging Face, LangChain, MediaPipe, ROS",
     },
     {
         label: "Game Dev & XR",
@@ -50,7 +50,7 @@ export const systemInfo = [
     },
     {
         label: "Tools",
-        value: "Git",
+        value: "Git, Docker, GitHub Actions, Jest",
     },
     {
         label: "Editor",

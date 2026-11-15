@@ -12,11 +12,11 @@ export const skillsData: SkillGroup[] = [
         category: "LANGUAGES", 
         items: [
             { name: "C" },
-            { name: "C++" },
             { name: "C#" },
             { name: "Python" },
             { name: "JavaScript" },
             { name: "TypeScript" },
+            { name: "PHP" },
             { name: "Bash" }
         ]
     },
@@ -38,7 +38,10 @@ export const skillsData: SkillGroup[] = [
             { name: "NodeJS" },
             { name: "Express.js" },
             { name: "NestJS" },
+            { name: "Laravel" },
+            { name: "FastAPI" },
             { name: "Prisma" },
+            { name: "Drizzle" },
             { name: "PostgreSQL" },
             { name: "MongoDB" }
         ]
@@ -49,6 +52,7 @@ export const skillsData: SkillGroup[] = [
             { name: "PyTorch" },
             { name: "Hugging Face" },
             { name: "LangChain" },
+            { name: "MediaPipe" },
             { name: "ROS" }
         ]
     },
@@ -63,7 +67,10 @@ export const skillsData: SkillGroup[] = [
         category: "SYSTEMS & TOOLS", 
         items: [
             { name: "Linux" },
-            { name: "Git" }
+            { name: "Git" },
+            { name: "Docker" },
+            { name: "GitHub Actions" },
+            { name: "Jest" }
         ]
     }
 ];
