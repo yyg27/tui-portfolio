@@ -1,14 +1,9 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, type CSSProperties } from "react";
 import styles from "./Terminal.module.css";
 import { themes as validThemes } from "../../data/themes.data";
-import { navigationItems } from "../../data/navigation.data";
 import { systemInfo } from "../../data/system.data";
-import { socialLinks } from "../../data/social.data";
 import { writeStorage } from "../../utils/storage";
-
-// "github", "linkedin", "mail", "cv" open the same links as the hero buttons
-const links = Object.fromEntries(socialLinks.map(l => [l.label.toLowerCase(), l.href]));
-const linkCommands = Object.keys(links);
+import { links, linkCommands, routes, completions, commonPrefix } from "./commands";
 
 const HELP_MESSAGE = [
     "AVAILABLE COMMANDS:",
@@ -23,22 +18,6 @@ const HELP_MESSAGE = [
 ].join("\n");
 
 const NEOFETCH = ["yyg27@portfolio", "-".repeat(15), ...systemInfo.map(i => `${i.label}: ${i.value}`)].join("\n");
-
-const routes: Record<string, string> = { "/": "/", "cd": "/", "cd ~": "/", "cd ..": "/" };
-for (const { label, href } of navigationItems) {
-    const page = label.toLowerCase();
-    routes[`/${page}`] = routes[page] = routes[`cd ${page}`] = href;
-}
-
-const completions = [...new Set([...Object.keys(routes), "/help", "clear", "neofetch", "whoami", ...linkCommands, ...[...validThemes, "random"].map(t => `/theme ${t}`)])];
-
-function commonPrefix(words: string[]) {
-    return words.reduce((a, b) => {
-        let i = 0;
-        while (i < a.length && a[i] === b[i]) i++;
-        return a.slice(0, i);
-    });
-}
 
 export default function Terminal() {
     const inputRef = useRef<HTMLInputElement>(null);
