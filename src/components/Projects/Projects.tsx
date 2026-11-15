@@ -35,7 +35,13 @@ const FEATURED_PROJECTS = [
 
 export default function Projects() {
     // null while loading; kept for the session because GitHub allows 60 unauthenticated requests an hour per IP
-    const [repos, setRepos] = useState<Repo[] | null>(() => JSON.parse(readStorage("repos", "sessionStorage") ?? "null"));
+    const [repos, setRepos] = useState<Repo[] | null>(() => {
+        try {
+            return JSON.parse(readStorage("repos", "sessionStorage") ?? "null");
+        } catch {
+            return null; // a broken cache just means fetching again
+        }
+    });
     const [isGrid, setIsGrid] = useState(true);
 
     useEffect(() => {
