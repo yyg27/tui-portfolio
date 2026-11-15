@@ -127,6 +127,18 @@
     opacity: 0.8;
 }
 
+/* pushed to the right of the footer; inherits the card colour so it flips with the hover fill */
+.demoLink {
+    margin-left: auto;
+    color: inherit;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.demoLink:hover {
+    text-decoration: underline;
+}
+
 .repoLang {
     display: flex;
     align-items: center;

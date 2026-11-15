@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import styles from "./Projects.module.css";
 import { readStorage, writeStorage } from "../../utils/storage";
 
+// only what GitHub gives us; the settings below are applied on every render, so editing them never needs a fresh cache
 interface Repo {
-    id: number;
     name: string;
     description: string;
     html_url: string;
@@ -13,22 +13,24 @@ interface Repo {
 
 const FEATURED_PROJECTS = [
     { name: "tui-portfolio", customDescription: "You are now viewing this project" },
-    { name: "manbun"},
+    { name: "yildiz-fizyoterapi", demo: "https://yildiz-fizyoterapi.vercel.app" },
     { name: "paletti"},
-    { name: "yildiz-fizyoterapi"},
-    { name: "yayy"},
-    { name: "aptt"},
-    { name: "nasa-daily-cosmos"},
-    { name: "eva-unit-01-autonomous-exploration"},
-    { name: "PlanetsAR"},
-    { name: "network_diagnostic_and_tool_package"},
+    { name: "manbun"},
+    { name: "eva-unit-01-autonomous-exploration", demo: "https://youtu.be/B3kIkYV0qb4" },
     { name: "custom_transport_protocol"},
-    { name: "multi_user_chat_app"},
-    { name: "network_toolkit_and_rps_game"},
-    { name: "subscription-tracker"},
     { name: "NLP_insurance_agent"},
     { name: "NLP_lora_finetuning"},
     { name: "AnimalsAR_mediapie"},
+    { name: "network_toolkit_and_rps_game"},
+    { name: "multi_user_chat_app"},
+    { name: "PlanetsAR"},
+    { name: "network_diagnostic_and_tool_package"},
+    { name: "yayy"},
+    { name: "aptt"},
+    { name: "skyrim-vscode-theme", demo: "https://marketplace.visualstudio.com/items?itemName=yyg27.skyrim-vscode-theme" },
+    { name: "redemption-vscode-theme", demo: "https://marketplace.visualstudio.com/items?itemName=yyg27.redemption-vscode-theme" },
+    { name: "subscription-tracker"},
+    { name: "nasa-daily-cosmos"},
     { name: "yyg-arch-gnome-setup"},
     { name: "raylib-blockblast"},
 ];
@@ -51,16 +53,12 @@ export default function Projects() {
             .then(data => {
                 if (!Array.isArray(data)) return setRepos([]);
 
-                const filtered = FEATURED_PROJECTS.flatMap(config => {
-                    const found = data.find((r: Repo) => r.name === config.name);
-                    return found ? [{
-                        ...found,
-                        description: config.customDescription || found.description
-                    }] : [];
-                });
+                const featured: Repo[] = data
+                    .filter((r: Repo) => FEATURED_PROJECTS.some(config => config.name === r.name))
+                    .map(({ name, description, html_url, language, visibility }: Repo) => ({ name, description, html_url, language, visibility }));
 
-                writeStorage("repos", JSON.stringify(filtered), "sessionStorage");
-                setRepos(filtered);
+                writeStorage("repos", JSON.stringify(featured), "sessionStorage");
+                setRepos(featured);
             })
             .catch(err => {
                 console.error(err);
@@ -72,6 +70,16 @@ export default function Projects() {
         return <div className={styles.loading}>[SYS] FETCHING_GITHUB_REPOS...</div>;
     }
 
+    const cards = FEATURED_PROJECTS.flatMap(config => {
+        const found = repos.find(r => r.name === config.name);
+        return found ? [{
+            ...found,
+            description: config.customDescription || found.description,
+            // set by hand: a repo's GitHub website field is not always a public demo (a login page, the upstream project)
+            demo: "demo" in config ? config.demo : undefined,
+        }] : [];
+    });
+
     return (
         <div>
             <div className={styles.controls}>
@@ -81,8 +89,8 @@ export default function Projects() {
                 </button>
             </div>
             <section className={`${styles.projectsContainer} ${isGrid ? styles.grid : styles.list}`}>
-            {repos.map(repo => (
-                <div key={repo.id} className={styles.repoCard}>
+            {cards.map(repo => (
+                <div key={repo.name} className={styles.repoCard}>
                     <div className={styles.repoHeader}>
                         <a href={repo.html_url} target="_blank" rel="noreferrer" className={styles.repoName}>
                             {repo.name}
@@ -101,10 +109,13 @@ export default function Projects() {
                                 <span>{repo.language}</span>
                             </div>
                         )}
+                        {repo.demo && (
+                            <a href={repo.demo} target="_blank" rel="noreferrer" className={styles.demoLink}>[ DEMO ]</a>
+                        )}
                     </div>
                 </div>
             ))}
-            {repos.length === 0 && <div className={styles.loading}>[ERR] GITHUB_API_UNREACHABLE. See <a href="https://github.com/yyg27" target="_blank" rel="noreferrer">github.com/yyg27</a></div>}
+            {cards.length === 0 && <div className={styles.loading}>[ERR] GITHUB_API_UNREACHABLE. See <a href="https://github.com/yyg27" target="_blank" rel="noreferrer">github.com/yyg27</a></div>}
         </section>
         </div>
     );
