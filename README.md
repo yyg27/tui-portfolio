@@ -94,6 +94,14 @@ Run ESLint with:
 npm run lint
 ```
 
+### Testing
+
+Run the terminal command tests with:
+
+```bash
+npm test
+```
+
 ----------
 
 ## Content Management
@@ -106,7 +114,7 @@ src/data/
 
 This allows all personal portfolio content to be updated without modifying the React components or CSS logic. The following information can be managed from these files:
 
--   **`system.data.ts`**: Fastfetch system info (Bio, OS, Editor, Shell), also printed by the `neofetch` command
+-   **`system.data.ts`**: Fastfetch system info (Bio, OS, Editor, Shell), also printed by the `neofetch` command; its skill rows come from `skills.data.ts`
 -   **`skills.data.ts`**: Skill categories and items; each category becomes a constellation on the Skills page
 -   **`social.data.ts`**: GitHub, LinkedIn, Mail, and CV links (also available as terminal commands)
 -   **`themes.data.ts`**: Theme names shared by the theme menu and the `/theme` command
