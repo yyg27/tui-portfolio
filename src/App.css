@@ -78,11 +78,4 @@ main.main::-webkit-scrollbar-thumb {
     main {
         overflow-y: visible;
     }
-    .windowControls {
-        cursor: pointer;
-        padding: 4px;
-    }
-    .windowControls .windowDot {
-        pointer-events: none;
-    }
 }
