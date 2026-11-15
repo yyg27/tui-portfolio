@@ -9,7 +9,7 @@ export interface SkillGroup {
 
 export const skillsData: SkillGroup[] = [
     { 
-        category: "LANGUAGES", 
+        category: "Languages", 
         items: [
             { name: "C" },
             { name: "C#" },
@@ -21,7 +21,7 @@ export const skillsData: SkillGroup[] = [
         ]
     },
     { 
-        category: "FRONTEND & MOBILE", 
+        category: "Frontend & Mobile", 
         items: [
             { name: "HTML5" },
             { name: "CSS" },
@@ -33,7 +33,7 @@ export const skillsData: SkillGroup[] = [
         ]
     },
     { 
-        category: "BACKEND & DATABASES", 
+        category: "Backend & Databases", 
         items: [
             { name: "NodeJS" },
             { name: "Express.js" },
@@ -47,7 +47,7 @@ export const skillsData: SkillGroup[] = [
         ]
     },
     { 
-        category: "AI & ROBOTICS", 
+        category: "AI & Robotics", 
         items: [
             { name: "PyTorch" },
             { name: "Hugging Face" },
@@ -57,14 +57,14 @@ export const skillsData: SkillGroup[] = [
         ]
     },
     { 
-        category: "GAME DEV & XR", 
+        category: "Game Dev & XR", 
         items: [
             { name: "Unity" },
             { name: "Raylib" }
         ]
     },
     { 
-        category: "SYSTEMS & TOOLS", 
+        category: "Systems & Tools", 
         items: [
             { name: "Linux" },
             { name: "Git" },

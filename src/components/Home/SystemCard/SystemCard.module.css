@@ -82,16 +82,15 @@
     font-size: 0.95rem;
 }
 
+/* plain text flow like real neofetch: a long value wraps under the label, not into a narrow column beside it */
 .infoRow {
     color: var(--text);
-    display: flex;
-    gap: 0.5rem;
-    justify-content: flex-start;
 }
 
 .label {
     color: var(--label, var(--accent-2, var(--accent)));
     font-weight: 700;
+    margin-right: 0.5rem;
 }
 
 .cursor {

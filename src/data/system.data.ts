@@ -1,3 +1,5 @@
+import { skillsData } from "./skills.data";
+
 export const systemInfo = [
     {
         label: "User",
@@ -24,34 +26,8 @@ export const systemInfo = [
         label: "OS",
         value: "Arch-based Linux, Debian-based Linux",
     },
-    {
-        label: "Languages",
-        value: "C, C#, Python, JavaScript, TypeScript, PHP, Bash",
-    },
-    {
-        label: "Frontend",
-        value: "React, React Native, Next.js, Expo, Tailwind CSS",
-    },
-    {
-        label: "Backend",
-        value: "Node.js, Express, NestJS, Laravel, FastAPI, Prisma, Drizzle",
-    },
-    {
-        label: "Database",
-        value: "MongoDB, PostgreSQL",
-    },
-    {
-        label: "AI & Robotics",
-        value: "PyTorch, Hugging Face, LangChain, MediaPipe, ROS",
-    },
-    {
-        label: "Game Dev & XR",
-        value: "Unity, Raylib",
-    },
-    {
-        label: "Tools",
-        value: "Git, Docker, GitHub Actions, Jest",
-    },
+    // the same groups as the Skills page, so the two never disagree
+    ...skillsData.map(g => ({ label: g.category, value: g.items.map(i => i.name).join(", ") })),
     {
         label: "Editor",
         value: "Visual Studio Code",

@@ -49,11 +49,12 @@ export default function Skills() {
                     <span className={styles.meteor} />
                 </div>
                 {skillsData.map((group, gi) => {
-                    const stars = placeStars(group.category, group.items.map(item => item.name));
+                    const seed = group.category.toUpperCase(); // the old uppercase names keep every constellation's shape
+                    const stars = placeStars(seed, group.items.map(item => item.name));
                     return (
                         <figure key={group.category} className={styles.constellation} style={{ "--i": gi } as CSSProperties}>
                             <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-                                {placeDust(group.category).map((d, i) => (
+                                {placeDust(seed).map((d, i) => (
                                     <circle key={i} className={styles.dust} cx={d.x} cy={d.y} r={d.r} />
                                 ))}
                                 <polyline className={styles.line} pathLength={1} points={stars.map(s => `${s.x},${s.y}`).join(" ")} />
