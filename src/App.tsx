@@ -13,6 +13,9 @@ import Terminal from "./components/Terminal/Terminal";
 import NotFound from "./components/NotFound/NotFound";
 import BootScreen from "./components/BootScreen/BootScreen";
 
+// red, yellow, green: the desktop buttons and the single phone button share them
+const DOT_COLORS = ['#ff5f56', '#ffbd2e', '#27c93f'];
+
 const pages: Record<string, ReactNode> = {
   home: <Home />,
   projects: <Projects />,
@@ -111,21 +114,21 @@ function App() {
                 <button
                     className="windowDot"
                     onClick={() => setShowSidebar(s => !s)}
-                    style={{ color: '#ff5f56' }}
+                    style={{ color: DOT_COLORS[0] }}
                     title={showSidebar ? "Hide sidebar (Red)" : "Show sidebar (Red)"}
                     aria-label="Toggle Sidebar Visibility"
                 />
                 <button
                     className="windowDot"
                     onClick={toggleSidebarCollapse}
-                    style={{ color: '#ffbd2e' }}
+                    style={{ color: DOT_COLORS[1] }}
                     title={isSidebarCollapsed ? "Expand sidebar (Yellow)" : "Collapse sidebar (Yellow)"}
                     aria-label="Toggle Sidebar Collapse"
                 />
                 <button
                     className="windowDot"
                     onClick={() => window.dispatchEvent(new CustomEvent("terminal-command", { detail: "toggle-help" }))}
-                    style={{ color: '#27c93f' }}
+                    style={{ color: DOT_COLORS[2] }}
                     title="Toggle /help in terminal (Green)"
                     aria-label="Toggle /help in terminal"
                 />
@@ -137,7 +140,7 @@ function App() {
                 title={showSidebar ? "Hide tab bar" : "Show tab bar"}
                 aria-label="Toggle tab bar"
             >
-                {['#ff5f56', '#ffbd2e', '#27c93f'].map(color => <span key={color} className="windowDot" style={{ color }} />)}
+                {DOT_COLORS.map(color => <span key={color} className="windowDot" style={{ color }} />)}
             </button>
             <div>
                 <span style={{ color: 'var(--accent)' }}>~</span> /{currentPage}

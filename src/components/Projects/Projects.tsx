@@ -53,12 +53,11 @@ export default function Projects() {
             .then(data => {
                 if (!Array.isArray(data)) return setRepos([]);
 
-                const featured: Repo[] = data
-                    .filter((r: Repo) => FEATURED_PROJECTS.some(config => config.name === r.name))
-                    .map(({ name, description, html_url, language, visibility }: Repo) => ({ name, description, html_url, language, visibility }));
+                // every repo, not just the featured ones, so a project added to the list shows up without a fresh cache
+                const all: Repo[] = data.map(({ name, description, html_url, language, visibility }: Repo) => ({ name, description, html_url, language, visibility }));
 
-                writeStorage("repos", JSON.stringify(featured), "sessionStorage");
-                setRepos(featured);
+                writeStorage("repos", JSON.stringify(all), "sessionStorage");
+                setRepos(all);
             })
             .catch(err => {
                 console.error(err);
