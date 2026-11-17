@@ -20,5 +20,5 @@ test("tab completion", () => {
 });
 
 test("link commands match the social links", () => {
-    assert.deepEqual(Object.keys(links), ["github", "linkedin", "mail", "cv"]);
+    assert.deepEqual(Object.keys(links), ["github", "linkedin", "mail", "cv en", "cv tr"]);
 });

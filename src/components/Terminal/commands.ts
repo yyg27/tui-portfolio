@@ -3,7 +3,7 @@ import { themes } from "../../data/themes.data.ts";
 import { navigationItems } from "../../data/navigation.data.ts";
 import { socialLinks } from "../../data/social.data.ts";
 
-// "github", "linkedin", "mail", "cv" open the same links as the hero buttons
+// "github", "linkedin", "mail", "cv en", "cv tr" open the same links as the hero buttons
 export const links = Object.fromEntries(socialLinks.map(l => [l.label.toLowerCase(), l.href]));
 export const linkCommands = Object.keys(links);
 

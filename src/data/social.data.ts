@@ -18,7 +18,12 @@ export const socialLinks: { icon: IconName; label: string; href: string }[] = [
     },
     {
         icon: "file",
-        label: "CV",
-        href: "/Yusuf_Yiğit_Gültekin_Resume.pdf",
+        label: "CV EN",
+        href: "/Yusuf_Yigit_Gultekin_CV_EN.pdf",
+    },
+    {
+        icon: "file",
+        label: "CV TR",
+        href: "/Yusuf_Yigit_Gultekin_CV_TR.pdf",
     },
 ];

@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/Yusuf_Yiğit_Gültekin_Resume.pdf",
+      "destination": "/Yusuf_Yigit_Gultekin_CV_EN.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Yusuf_Yi%C4%9Fit_G%C3%BCltekin_Resume.pdf",
+      "destination": "/Yusuf_Yigit_Gultekin_CV_EN.pdf",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

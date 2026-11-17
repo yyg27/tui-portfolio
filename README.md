@@ -149,10 +149,11 @@ The photo on the Contact page ID card, also used as the link preview image (`og:
 ### Resume (CV)
 
 ```text
-public/Yusuf_Yiğit_Gültekin_Resume.pdf
+public/Yusuf_Yigit_Gultekin_CV_EN.pdf
+public/Yusuf_Yigit_Gultekin_CV_TR.pdf
 ```
 
-To update your CV, replace this file while ensuring the filename matches the link in `src/data/social.data.ts`.
+English and Turkish CVs, linked as "CV EN" and "CV TR" (and the `cv en` / `cv tr` terminal commands). To update one, replace the file and keep the filename that `src/data/social.data.ts` links to.
 
 ### Favicon
 
@@ -172,7 +173,8 @@ A single star from the Skills constellations, used as the tab icon. It switches 
 │   ├── favicon.svg
 │   ├── portrait.jpeg
 │   ├── portrait.txt
-│   └── Yusuf_Yiğit_Gültekin_Resume.pdf
+│   ├── Yusuf_Yigit_Gultekin_CV_EN.pdf
+│   └── Yusuf_Yigit_Gultekin_CV_TR.pdf
 │
 ├── src/
 │   ├── components/
