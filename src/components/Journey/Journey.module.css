@@ -39,13 +39,18 @@
 .title {
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--text);
+    color: var(--heading);
     margin-bottom: 0.5rem;
 }
 
 :root[data-theme="cyberpunk"] .title,
-:root[data-theme="evangelion"] .title {
+:root[data-theme="evangelion"] .title,
+:root[data-theme="everforest"] .title {
     color: var(--accent);
+}
+/* redemption keeps its plain cream titles (by choice) */
+:root[data-theme="redemption"] .title {
+    color: var(--text);
 }
 .desc {
     color: var(--text);
