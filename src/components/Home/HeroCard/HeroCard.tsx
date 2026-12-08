@@ -40,7 +40,7 @@ export default function HeroCard() {
                 {textLen === fullText.length && (
                     <div className={styles.links}>
                         {socialLinks.map((link) => (
-                            <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
+                            <a key={link.label} href={link.href} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">
                                 <Icon name={link.icon} /> {link.label}
                             </a>
                         ))}

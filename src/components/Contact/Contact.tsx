@@ -38,7 +38,7 @@ export default function Contact() {
                             <div className={styles.boxTitle}>// COMMUNICATION_LINKS</div>
                             <div className={styles.linksWrapper}>
                                 {socialLinks.map(link => (
-                                    <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className={styles.socialLink}>
+                                    <a key={link.label} href={link.href} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" className={styles.socialLink}>
                                         <span className={styles.icon}><Icon name={link.icon} /></span> {link.label}
                                     </a>
                                 ))}
