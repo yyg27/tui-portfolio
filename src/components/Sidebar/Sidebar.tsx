@@ -89,17 +89,13 @@ export default function Sidebar({ currentPage, isCollapsed, onToggleCollapse }: 
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [isThemeMenuOpen]);
     
-    const handleThemeSelect = (idx: number) => {
-        setThemeIndex(idx);
-    };
-
     const renderThemeBtn = (theme: string) => {
         const idx = themes.indexOf(theme);
         return (
             <button 
                 key={theme}
                 className={styles.themeOptionBtn}
-                onClick={() => handleThemeSelect(idx)}
+                onClick={() => setThemeIndex(idx)}
                 title={`Set theme: ${theme}`}
             >
                 {/* the theme's own CSS block colours its dot and name */}
