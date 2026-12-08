@@ -32,6 +32,8 @@ export default function NotFound({ pageName }: { pageName: string }) {
 
     return (
         <div className={styles.screen}>
+            {/* the server answers 200 for every path; this keeps made-up URLs out of search results (React puts it in <head>) */}
+            <meta name="robots" content="noindex" />
             {lines.map((line, i) => (
                 // lines print one after another, like a shell replaying the session
                 <div key={i} className={styles.line} style={{ "--i": i } as CSSProperties}>
