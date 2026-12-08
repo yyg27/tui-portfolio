@@ -79,6 +79,12 @@ export default function Projects() {
         }] : [];
     });
 
+    // a renamed or deleted repo would drop its card without a word
+    if (import.meta.env.DEV && repos.length) {
+        const missing = FEATURED_PROJECTS.filter(c => !repos.some(r => r.name === c.name)).map(c => c.name);
+        if (missing.length) console.warn("featured repos not on GitHub:", missing);
+    }
+
     return (
         <div>
             <div className={styles.controls}>
