@@ -17,6 +17,9 @@ const HELP_MESSAGE = [
     "  [TAB] complete  [UP/DOWN] history",
 ].join("\n");
 
+// index.html's pool for the first-visit theme, so /theme random never gives a theme left out of it
+declare global { interface Window { randomThemes: string[] } }
+
 const NEOFETCH = ["yyg27@portfolio", "-".repeat(15), ...systemInfo.map(i => `${i.label}: ${i.value}`)].join("\n");
 
 export default function Terminal() {
@@ -42,7 +45,7 @@ export default function Terminal() {
         } else if (cmd === "/theme" || cmd.startsWith("/theme ")) {
             let themeName = cmd.split(/\s+/)[1];
             if (themeName === "random") {
-                const others = validThemes.filter(t => t !== document.documentElement.getAttribute("data-theme"));
+                const others = window.randomThemes.filter(t => t !== document.documentElement.getAttribute("data-theme"));
                 themeName = others[Math.floor(Math.random() * others.length)];
             }
             if (!themeName) {
