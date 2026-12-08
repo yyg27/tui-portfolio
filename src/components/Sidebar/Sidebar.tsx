@@ -50,7 +50,7 @@ export default function Sidebar({ currentPage, isCollapsed, onToggleCollapse }: 
 
     useEffect(() => {
         const currentTheme = themes[themeIndex];
-        if (currentTheme === document.documentElement.getAttribute('data-theme')) return; // the page's theme already: don't save main.tsx's random pick as a choice
+        if (currentTheme === document.documentElement.getAttribute('data-theme')) return; // the page's theme already: don't save index.html's random pick as a choice
         document.documentElement.setAttribute('data-theme', currentTheme);
         writeStorage("theme", currentTheme);
     }, [themeIndex]);
