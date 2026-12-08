@@ -1,7 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { randomThemes, darkThemes } from "./themes.data.ts";
+import { readFileSync } from "node:fs";
+import { darkThemes } from "./themes.data.ts";
 
-test("every random theme is a real dark theme", () => {
-    for (const t of randomThemes) assert.ok(darkThemes.includes(t), t);
+test("every random theme in index.html is a real dark theme", () => {
+    const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+    const list = JSON.parse(html.match(/var randomThemes = (\[.*?\]);/)![1]) as string[];
+    assert.ok(list.length > 0);
+    for (const t of list) assert.ok(darkThemes.includes(t), t);
 });

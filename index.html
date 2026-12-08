@@ -31,10 +31,12 @@
     <meta name="theme-color" content="#050403" />
     <script>
       (function() {
-        try {
-          var theme = localStorage.getItem('theme');
-          if (theme) document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {}
+        var theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        // no saved choice: a random theme each visit, set here so the page never paints in another theme first
+        var randomThemes = ["amber", "matrix", "dracula", "evangelion", "cyberpunk", "everforest", "nord", "skyrim", "catppuccin", "tokyonight", "rosepine", "kanagawa"];
+        if (!theme) theme = randomThemes[Math.floor(Math.random() * randomThemes.length)];
+        document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
   </head>

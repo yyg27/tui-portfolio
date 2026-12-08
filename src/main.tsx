@@ -5,12 +5,6 @@ import './styles/globals.css'
 import './styles/typography.css'
 import './index.css'
 import App from './App.tsx'
-import { randomThemes } from './data/themes.data'
-
-// no saved choice: a random pick from randomThemes each visit (index.html applies a saved one)
-if (!document.documentElement.hasAttribute('data-theme')) {
-  document.documentElement.setAttribute('data-theme', randomThemes[Math.floor(Math.random() * randomThemes.length)])
-}
 
 // the mobile browser bar follows the theme background
 const themeColor = document.querySelector('meta[name="theme-color"]')!

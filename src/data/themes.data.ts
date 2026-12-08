@@ -31,19 +31,4 @@ export const lightThemes = [
     "dawn",
 ];
 export const themes = [...darkThemes, ...lightThemes];
-// a visitor without a saved theme gets one of these at random
-export const randomThemes = [
-    "amber",
-    "matrix",
-    "dracula",
-    "evangelion",
-    "cyberpunk",
-    "everforest",
-    "nord",
-    "skyrim",
-    "catppuccin",
-    "tokyonight",
-    "rosepine",
-    "kanagawa",
-];
 
