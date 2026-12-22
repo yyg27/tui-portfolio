@@ -90,11 +90,11 @@ export const skillsData: SkillGroup[] = [
         figure: tux,
         ratio: 0.83,
         items: [
-            { name: "Linux", desc: "Daily driver, from Ubuntu to Arch.", x: 51, y: 76, label: "below", projects: ["yayy", "aptt", "yyg-arch-gnome-setup", "paletti"] },
-            { name: "Git", desc: "The history behind every project here.", x: 35, y: 62, label: "left", from: "Linux", projects: ["tui-portfolio"] },
-            { name: "Docker", desc: "The same environment everywhere.", x: 77, y: 69, label: "right", from: "Linux" },
-            { name: "GitHub Actions", desc: "Checks that run on every push.", x: 46, y: 46, label: "left", from: "Git", projects: ["paletti", "yyg-arch-gnome-setup"] },
-            { name: "Jest", desc: "Automated tests for JavaScript.", x: 69, y: 36, label: "right", from: "GitHub Actions" },
+            { name: "Linux", desc: "Daily driver, from Ubuntu to Arch.", x: 50, y: 90, label: "below", projects: ["yayy", "aptt", "yyg-arch-gnome-setup", "paletti"] },
+            { name: "Git", desc: "The history behind every project here.", x: 67, y: 77, label: "right", from: "Linux", projects: ["tui-portfolio"] },
+            { name: "Docker", desc: "The same environment everywhere.", x: 33, y: 35, label: "left", from: "Linux" },
+            { name: "GitHub Actions", desc: "Checks that run on every push.", x: 73, y: 57, label: "right", from: "Git", projects: ["paletti", "yyg-arch-gnome-setup"] },
+            { name: "Jest", desc: "Automated tests for JavaScript.", x: 67, y: 35, label: "right", from: "GitHub Actions" },
         ],
     },
 ];
