@@ -129,10 +129,3 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .screen *,
-    .screen *::before,
-    .screen *::after {
-        animation: none !important;
-    }
-}

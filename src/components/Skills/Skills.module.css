@@ -218,11 +218,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .line,
-    .star,
-    .constellation:hover .star {
-        animation: none;
-    }
     .meteorLayer {
         display: none;
     }

@@ -39,6 +39,14 @@ body * {
     text-shadow: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+    }
+}
+
 /* buttons and links sink 1px while pressed, like a keyboard key */
 button:active,
 a:active {

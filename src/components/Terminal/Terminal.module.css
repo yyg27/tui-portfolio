@@ -109,8 +109,3 @@
     from { visibility: hidden; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .outLine {
-        animation: none;
-    }
-}

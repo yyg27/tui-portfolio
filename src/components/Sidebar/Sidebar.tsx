@@ -4,6 +4,7 @@ import Navigation from "../Navigation/Navigation";
 import Icon from "../Icon/Icon";
 import { themes, darkThemes, lightThemes } from "../../data/themes.data";
 import { readStorage, writeStorage } from "../../utils/storage";
+import { skipIntro } from "../../utils/motion";
 
 const bootTime = Date.now(); // module load = page load, so uptime survives sidebar remounts
 const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
@@ -19,6 +20,7 @@ function Spinner() {
     const [frame, setFrame] = useState(0);
 
     useEffect(() => {
+        if (skipIntro) return; // reduced motion: a still frame
         const timer = setInterval(() => {
             setFrame(f => (f + 1) % frames.length);
         }, 80);
