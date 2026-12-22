@@ -1,8 +1,8 @@
 .skillsContainer {
-    padding: var(--space-lg) var(--space-md);
+    padding: 0 var(--space-md) var(--space-sm);
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: var(--space-sm);
     font-family: monospace;
 }
 
@@ -41,150 +41,218 @@
     font-size: 0.85rem;
 }
 
-/* at most 3 columns, so 6 constellations always fill whole rows (3x2, 2x3 or 1x6) */
+.stage {
+    position: relative;
+    overflow: hidden;
+    /* the sky fades out instead of ending in a hard edge */
+    mask: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent);
+    mask-composite: intersect;
+}
+
+/* native scroll snapping does the swiping; the padding centres a tree and lets its neighbours peek in */
 .sky {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 320px), calc((100% - 2 * var(--space-lg)) / 3)), 1fr));
-    gap: var(--space-xl) var(--space-lg);
-    width: 100%;
-    max-width: 1200px; /* keeps each constellation around 370px on wide screens */
+    display: flex;
+    overflow-x: auto;
+    padding-inline: 14%;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.tree {
+    flex: 0 0 100%;
+    height: clamp(320px, 50vh, 560px);
+    padding-top: 14px; /* room for the names of the highest stars */
+    scroll-snap-align: center;
+    opacity: 0.22;
+    transform: scale(0.86);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.activeTree {
+    opacity: 1;
+    transform: none;
+}
+
+/* stars and lines share this box, so they stay on each other at every size */
+.canvas {
+    position: relative;
+    height: 100%;
+    max-width: calc(clamp(320px, 50vh, 560px) * 1.35);
     margin: 0 auto;
 }
 
-.meteorLayer {
+.lines {
     position: absolute;
     inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-/* one streak every 20s, visible for about a second */
-.meteor {
-    position: absolute;
-    top: 8%;
-    left: 5%;
-    width: 140px;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--accent));
-    opacity: 0;
-    animation: shoot 20s linear 6s infinite;
-}
-
-@keyframes shoot {
-    0% { opacity: 0; transform: translate(0, 0) rotate(18deg); }
-    1% { opacity: 1; }
-    5% { opacity: 0; transform: translate(min(60vw, 700px), 230px) rotate(18deg); }
-    100% { opacity: 0; transform: translate(min(60vw, 700px), 230px) rotate(18deg); }
-}
-
-.constellation {
-    margin: 0;
-}
-
-.constellation svg {
-    display: block;
     width: 100%;
-    overflow: visible;
-}
-
-.dust {
-    fill: var(--muted);
-    opacity: 0.45;
-}
-
-/* lines trace in once on load, one constellation after another */
-.line {
+    height: 100%;
     fill: none;
+}
+
+.lines line {
+    vector-effect: non-scaling-stroke;
+}
+
+.lines line {
     stroke: var(--muted);
-    stroke-width: 0.9;
-    stroke-dasharray: 1;
-    animation: draw 1.4s ease-out both;
-    animation-delay: calc(var(--i) * 180ms);
+    stroke-width: 1.2;
     transition: stroke 0.2s;
 }
 
-@keyframes draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-}
-
-.halo {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 0.6;
-    opacity: 0.3;
+.lines .litLine {
+    stroke: var(--hover, var(--accent));
+    stroke-width: 2;
 }
 
 .star {
-    fill: var(--accent-2, var(--accent));
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    background: none;
+    border: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* the global press effect would shift the star off its lines */
+.star:active {
+    transform: none;
+}
+
+.dot {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2, var(--accent)) 22%, transparent), 0 0 16px 3px color-mix(in srgb, var(--accent-2, var(--accent)) 55%, transparent);
+    background: var(--accent-2, var(--accent));
     animation: twinkle 4s ease-in-out infinite;
     animation-delay: calc(var(--t) * -4s);
+    transition: scale 0.2s;
 }
 
 @keyframes twinkle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
+    50% { opacity: 0.75; }
 }
 
 .label {
-    fill: var(--text);
-    font-family: monospace;
-    font-size: 9px;
-    text-anchor: middle;
-    transition: fill 0.15s;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
 }
 
-/* hover effects only on real pointers: on touch screens a tap leaves :hover stuck */
-@media (hover: hover) {
-    .constellation:hover .line {
-        stroke: var(--hover, var(--accent));
-    }
+.below .label {
+    bottom: auto;
+    top: 100%;
+}
 
-    .starGroup:hover .label {
-        fill: var(--hover, var(--accent));
-    }
+.left .label,
+.right .label {
+    bottom: auto;
+    top: 50%;
+    left: calc(100% + 2px);
+    transform: translateY(-50%);
+}
 
-    .starGroup:hover .halo {
-        stroke: var(--hover, var(--accent));
-        opacity: 0.8;
-    }
+.left .label {
+    left: auto;
+    right: calc(100% + 2px);
+}
+
+.star:hover .label,
+.star:focus-visible .label,
+.star[aria-pressed="true"] .label {
+    color: var(--hover, var(--accent));
+}
+
+.star:hover .dot,
+.star[aria-pressed="true"] .dot {
+    scale: 1.4;
 }
 
 .caption {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 0.15rem;
-    margin-top: var(--space-xs);
+    gap: var(--space-md);
 }
 
-.name {
-    color: var(--accent-2, var(--accent));
-    font-weight: bold;
-    font-size: 0.9rem;
+.caption h2 {
+    min-width: 13em;
+    text-align: center;
+    font-size: 1.1rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
+    color: var(--accent-2, var(--accent));
 }
 
-.count {
+.caption button,
+.tabs button {
+    background: none;
+    border: none;
     color: var(--muted);
-    font-size: 0.75rem;
+    font: inherit;
+    cursor: pointer;
 }
 
-.srOnly {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+.caption button {
+    padding: 0.2rem 0.8rem;
+    font-size: 1.3rem;
+    color: var(--accent);
+}
+
+/* fixed height, so the tabs don't jump when a skill has more projects */
+.perk {
+    min-height: 3.4rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.perk b {
+    margin-right: 0.5rem;
+    color: var(--accent);
+}
+
+.projects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--space-sm);
+    color: var(--muted);
+}
+
+.projects a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.projects a:hover {
+    color: var(--accent);
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem var(--space-md);
+    height: auto; /* Navigation's phone rule stretches every nav */
+    font-size: 0.8rem;
+}
+
+.tabs button[aria-current] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 @media (max-width: 768px) {
     .skillsContainer {
-        padding: var(--space-sm) 0;
-        gap: var(--space-lg);
+        padding: 0;
     }
     .title {
         font-size: 1.2rem;
@@ -193,32 +261,36 @@
     .title::after {
         margin-left: -0.4em;
     }
+    .stage {
+        margin-inline: calc(-1 * var(--space-sm)); /* edge to edge */
+        mask: none; /* labels reach the edges here */
+    }
     .sky {
-        gap: var(--space-md);
+        padding-inline: 7%;
     }
-    .constellation svg {
-        max-width: 320px;
-        margin: 0 auto;
+    .star {
+        font-size: 0.7rem;
     }
-}
-
-/* hovering a constellation wakes its stars one after another along the line */
-@media (hover: hover) {
-    .constellation:hover .star {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: wake 0.6s ease-out both;
-        animation-delay: calc(var(--n) * 90ms);
+    .caption {
+        gap: 0;
     }
-}
-
-/* a gentle swell, not a bounce */
-@keyframes wake {
-    50% { transform: scale(1.2); opacity: 1; }
+    .caption h2 {
+        min-width: 0;
+        flex: 1;
+        font-size: 0.9rem;
+        letter-spacing: 0.12em;
+    }
+    .perk {
+        min-height: 5.6rem;
+        font-size: 0.8rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .meteorLayer {
-        display: none;
+    .sky {
+        scroll-behavior: auto;
+    }
+    .tree {
+        transition: none;
     }
 }
