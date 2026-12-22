@@ -33,8 +33,10 @@ export default function Terminal() {
     const executeCommand = useCallback((raw: string) => {
         const cmd = raw.trim().toLowerCase();
         if (Object.hasOwn(routes, cmd)) {
-            window.history.pushState({}, "", routes[cmd]);
-            window.dispatchEvent(new PopStateEvent("popstate"));
+            if (window.location.pathname !== routes[cmd]) {
+                window.history.pushState({}, "", routes[cmd]);
+                window.dispatchEvent(new PopStateEvent("popstate"));
+            }
             setOutput(null);
         } else if (cmd === "/help" || cmd === "help") {
             setOutput(HELP_MESSAGE);
