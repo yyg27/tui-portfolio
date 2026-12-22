@@ -7,10 +7,10 @@ import { socialLinks } from "../../data/social.data.ts";
 export const links = Object.fromEntries(socialLinks.map(l => [l.label.toLowerCase(), l.href]));
 export const linkCommands = Object.keys(links);
 
-export const routes: Record<string, string> = { "/": "/", "cd": "/", "cd ~": "/", "cd ..": "/" };
+export const routes: Record<string, string> = { "/": "/", "cd": "/", "cd ~": "/", "cd ..": "/", "cd /": "/" };
 for (const { label, href } of navigationItems) {
     const page = label.toLowerCase();
-    routes[`/${page}`] = routes[page] = routes[`cd ${page}`] = href;
+    routes[`/${page}`] = routes[page] = routes[`cd ${page}`] = routes[`cd /${page}`] = href;
 }
 
 export const completions = [...new Set([...Object.keys(routes), "/help", "clear", "neofetch", "whoami", ...linkCommands, ...[...themes, "random"].map(t => `/theme ${t}`)])];

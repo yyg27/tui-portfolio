@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { routes, completions, commonPrefix, links } from "./commands.ts";
 import { navigationItems } from "../../data/navigation.data.ts";
 
-test("every page opens with /page, page and cd page", () => {
+test("every page opens with /page, page, cd page and cd /page", () => {
     for (const { label, href } of navigationItems) {
         const page = label.toLowerCase();
-        for (const cmd of [`/${page}`, page, `cd ${page}`]) assert.equal(routes[cmd], href, cmd);
+        for (const cmd of [`/${page}`, page, `cd ${page}`, `cd /${page}`]) assert.equal(routes[cmd], href, cmd);
     }
-    for (const cmd of ["/", "cd", "cd ~", "cd .."]) assert.equal(routes[cmd], "/", cmd);
+    for (const cmd of ["/", "cd", "cd ~", "cd ..", "cd /"]) assert.equal(routes[cmd], "/", cmd);
 });
 
 test("tab completion", () => {
