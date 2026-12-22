@@ -24,5 +24,5 @@ I need the output to strictly follow these rules:
 ```
 
 ## Applying the Result
-Simply copy the resulting ASCII text and replace the string inside `src/components/Home/SystemCard/SystemCard.tsx`.
+Simply copy the resulting ASCII text and replace the contents of `src/components/Home/SystemCard/portrait.txt`.
 No CSS changes are needed.

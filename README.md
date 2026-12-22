@@ -130,12 +130,12 @@ Changes made during local development are reflected immediately.
 
 ## Images & Media
 
-Static media files are stored in the `public` directory.
+Static media files are stored in the `public` directory; the ASCII portrait sits next to its component.
 
 ### Profile ASCII/Photo
 
 ```text
-public/portrait.txt
+src/components/Home/SystemCard/portrait.txt
 ```
 
 To replace the fastfetch portrait, update the ASCII art in this file. (Or replace it with an actual image if you prefer a standard photo).
@@ -172,7 +172,6 @@ A single star from the Skills constellations, used as the tab icon. It switches 
 ├── public/
 │   ├── favicon.svg
 │   ├── portrait.jpeg
-│   ├── portrait.txt
 │   ├── Yusuf_Yigit_Gultekin_CV_EN.pdf
 │   └── Yusuf_Yigit_Gultekin_CV_TR.pdf
 │
@@ -223,7 +222,7 @@ A single star from the Skills constellations, used as the tab icon. It switches 
 | `src/styles/` | Global styles and theme variables |
 | `src/utils/` | Small helpers (safe `localStorage` access) |
 | `src/App.tsx` | Main application router |
-| `public/` | Static files (Favicon, CV, ASCII art) |
+| `public/` | Static files (Favicon, CV, photo) |
 
 ----------
 

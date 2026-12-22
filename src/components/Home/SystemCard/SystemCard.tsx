@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import styles from "./SystemCard.module.css";
 import { systemInfo } from "../../../data/system.data";
+import asciiPortrait from "./portrait.txt?raw";
 
 // neofetch's colour row, drawn from the current theme so it changes with it
 const PALETTE = ["--background", "--surface", "--border", "--muted", "--text", "--heading", "--accent", "--accent-2, var(--accent)"];
@@ -15,18 +16,7 @@ const currentTheme = () => document.documentElement.getAttribute("data-theme") ?
 
 export default function SystemCard() {
     const theme = useSyncExternalStore(watchTheme, currentTheme);
-    const [asciiPortrait, setAsciiPortrait] = useState("Loading portrait...");
     const portraitRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        fetch("/portrait.txt")
-            .then((res) => {
-                if (!res.ok) throw new Error("Could not load portrait.txt");
-                return res.text();
-            })
-            .then((text) => setAsciiPortrait(text))
-            .catch(() => setAsciiPortrait("Failed to load portrait.txt"));
-    }, []);
 
     useEffect(() => {
         if (portraitRef.current) {
@@ -34,7 +24,7 @@ export default function SystemCard() {
             const targetX = el.scrollWidth * 0.7 - el.clientWidth / 2;
             el.scrollLeft = Math.max(0, targetX);
         }
-    }, [asciiPortrait]);
+    }, []);
 
     return (
         <section className={styles.systemCard}>
