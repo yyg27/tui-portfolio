@@ -50,7 +50,7 @@ export default function Skills() {
                 </div>
                 {skillsData.map((group, gi) => {
                     const seed = group.category.toUpperCase(); // the old uppercase names keep every constellation's shape
-                    const stars = placeStars(seed, group.items);
+                    const stars = placeStars(seed, group.items.map(s => s.name));
                     return (
                         <figure key={group.category} className={styles.constellation} style={{ "--i": gi } as CSSProperties}>
                             <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
@@ -71,7 +71,7 @@ export default function Skills() {
                                 <span className={styles.count}>{group.items.length} stars</span>
                             </figcaption>
                             <ul className={styles.srOnly}>
-                                {group.items.map(item => <li key={item}>{item}</li>)}
+                                {group.items.map(item => <li key={item.name}>{item.name}</li>)}
                             </ul>
                         </figure>
                     );
