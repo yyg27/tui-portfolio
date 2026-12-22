@@ -95,7 +95,10 @@ export default function Sidebar({ currentPage, isCollapsed, onToggleCollapse }: 
             <button 
                 key={theme}
                 className={styles.themeOptionBtn}
-                onClick={() => setThemeIndex(idx)}
+                onClick={() => {
+                    writeStorage("theme", theme); // here too: picking the random theme already shown changes no state
+                    setThemeIndex(idx);
+                }}
                 title={`Set theme: ${theme}`}
             >
                 {/* the theme's own CSS block colours its dot and name */}
