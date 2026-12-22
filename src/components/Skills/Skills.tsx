@@ -4,8 +4,9 @@ import { skillsData } from "../../data/skills.data";
 
 const total = skillsData.reduce((n, group) => n + group.items.length, 0);
 
-// deterministic 0..1, so the stars twinkle the same on every visit
+// deterministic 0..1, so the sky looks the same on every visit
 const rand = (n: number) => Math.abs(Math.sin(n * 127.1) * 43758.5453) % 1;
+const DUST = Array.from({ length: 90 }, (_, i) => ({ x: rand(i + 1) * 100, y: rand(i + 200) * 100, r: 1 + rand(i + 400) }));
 
 // one tree fills the screen and you turn to the next, like the skill screen in Skyrim
 export default function Skills() {
@@ -45,7 +46,10 @@ export default function Skills() {
                 <p className={styles.subtitle}>{total} stars across {skillsData.length} constellations</p>
             </header>
 
-            <div className={styles.stage}>
+            <div className={styles.stage} style={{ "--active": active } as CSSProperties}>
+                <div className={styles.nebula} aria-hidden="true">
+                    {DUST.map((d, i) => <i key={i} style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.r, height: d.r }} />)}
+                </div>
                 <div ref={sky} className={styles.sky} onScroll={onScroll}>
                     {skillsData.map((g, gi) => (
                         <section key={g.category} aria-label={g.category} className={`${styles.tree} ${gi === active ? styles.activeTree : ""}`}>

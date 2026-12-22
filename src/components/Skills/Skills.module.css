@@ -49,6 +49,24 @@
     mask-composite: intersect;
 }
 
+/* two soft clouds in the theme's colours; they drift as you turn, slower than the stars */
+.nebula {
+    position: absolute;
+    inset: 0 -20%;
+    background:
+        radial-gradient(ellipse 38% 55% at 38% 45%, color-mix(in srgb, var(--heading) 20%, transparent), transparent),
+        radial-gradient(ellipse 34% 48% at 64% 60%, color-mix(in srgb, var(--accent-2, var(--accent)) 14%, transparent), transparent);
+    transform: translateX(calc((2.5 - var(--active)) * 2.5%));
+    transition: transform 0.8s ease-out;
+}
+
+.nebula i {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.6;
+}
+
 /* native scroll snapping does the swiping; the padding centres a tree and lets its neighbours peek in */
 .sky {
     position: relative;
@@ -290,7 +308,8 @@
     .sky {
         scroll-behavior: auto;
     }
-    .tree {
+    .tree,
+    .nebula {
         transition: none;
     }
 }
