@@ -1,13 +1,14 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, type CSSProperties } from "react";
 import styles from "./Terminal.module.css";
 import { themes as validThemes } from "../../data/themes.data";
+import { navigationItems } from "../../data/navigation.data";
 import { systemInfo } from "../../data/system.data";
 import { writeStorage } from "../../utils/storage";
 import { links, linkCommands, routes, completions, commonPrefix } from "./commands";
 
 const HELP_MESSAGE = [
     "AVAILABLE COMMANDS:",
-    "  /home, /projects, /skills, /journey, /contact  (or 'cd <page>')",
+    `  ${navigationItems.map(i => `/${i.label.toLowerCase()}`).join(", ")}  (or 'cd <page>')`,
     `  /theme <name>  (${validThemes.join(" | ")} | random)`,
     "  neofetch       (system info)",
     "  whoami         (who is this)",
