@@ -2,6 +2,7 @@ import { useState, useEffect, type ReactNode } from "react";
 import "./App.css";
 import { readStorage, writeStorage } from "./utils/storage";
 import { skipIntro } from "./utils/motion";
+import { navigationItems } from "./data/navigation.data";
 
 import Sidebar from './components/Sidebar/Sidebar';
 import Home from "./components/Home/Home";
@@ -15,6 +16,8 @@ import BootScreen from "./components/BootScreen/BootScreen";
 
 // red, yellow, green: the desktop buttons and the single phone button share them
 const DOT_COLORS = ['#ff5f56', '#ffbd2e', '#27c93f'];
+
+const HOME_TITLE = document.title; // from index.html
 
 const pages: Record<string, ReactNode> = {
   home: <Home />,
@@ -58,6 +61,8 @@ function App() {
   // phones scroll the window, which the <main> remount below doesn't reset
   useEffect(() => {
     window.scrollTo(0, 0);
+    const label = navigationItems.find(i => i.label.toLowerCase() === currentPage)?.label ?? "404";
+    document.title = currentPage === "home" ? HOME_TITLE : `${label} · yyg27`;
   }, [currentPage]);
 
   useEffect(() => {
