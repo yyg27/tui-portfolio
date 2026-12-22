@@ -1,7 +1,9 @@
+import { python, tux } from "./figures.ts";
+
 export interface Skill {
     name: string;
     desc: string;
-    // star position, in % of the tree's box
+    // star position in %, placed to fit the group's figure
     x: number;
     y: number;
     label?: "left" | "right" | "below"; // where the name goes; above when unset
@@ -12,24 +14,31 @@ export interface Skill {
 
 export interface SkillGroup {
     category: string;
+    // what the constellation depicts: an SVG path in the same 0-100 space as the stars
+    figure?: string;
+    // width / height of the figure's box, for a drawing that must not stretch; wide when unset
+    ratio?: number;
     items: Skill[];
 }
 
 export const skillsData: SkillGroup[] = [
     {
         category: "Languages",
+        figure: python,
+        ratio: 1,
         items: [
-            { name: "C", desc: "Close to the metal, where it all starts.", x: 50, y: 78, label: "right", projects: ["raylib-blockblast"] },
-            { name: "C#", desc: "Game and AR logic in Unity.", x: 67, y: 28, from: "C", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
-            { name: "Python", desc: "Tools, networking and machine learning.", x: 50, y: 14, from: "C", projects: ["paletti", "custom_transport_protocol", "network_toolkit_and_rps_game", "multi_user_chat_app", "nasa-daily-cosmos"] },
-            { name: "JavaScript", desc: "The language of the web, front and back.", x: 74, y: 52, label: "right", from: "C", projects: ["subscription-tracker", "paletti"] },
-            { name: "TypeScript", desc: "JavaScript that catches mistakes early.", x: 87, y: 26, from: "JavaScript", projects: ["tui-portfolio", "yildiz-fizyoterapi"] },
-            { name: "PHP", desc: "Server-side web development.", x: 30, y: 30, from: "C" },
-            { name: "Bash", desc: "Scripts that set up and drive Linux systems.", x: 15, y: 50, from: "C", projects: ["yayy", "aptt", "yyg-arch-gnome-setup"] },
+            { name: "C", desc: "Close to the metal, where it all starts.", x: 61, y: 81, label: "right", projects: ["raylib-blockblast"] },
+            { name: "C#", desc: "Game and AR logic in Unity.", x: 38, y: 74, label: "left", from: "C", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
+            { name: "Python", desc: "Tools, networking and machine learning.", x: 38, y: 18, from: "C", projects: ["paletti", "custom_transport_protocol", "network_toolkit_and_rps_game", "multi_user_chat_app", "nasa-daily-cosmos"] },
+            { name: "JavaScript", desc: "The language of the web, front and back.", x: 78, y: 60, label: "right", from: "C", projects: ["subscription-tracker", "paletti"] },
+            { name: "TypeScript", desc: "JavaScript that catches mistakes early.", x: 82, y: 38, from: "JavaScript", projects: ["tui-portfolio", "yildiz-fizyoterapi"] },
+            { name: "PHP", desc: "Server-side web development.", x: 60, y: 38, from: "JavaScript" },
+            { name: "Bash", desc: "Scripts that set up and drive Linux systems.", x: 18, y: 48, label: "below", from: "Python", projects: ["yayy", "aptt", "yyg-arch-gnome-setup"] },
         ],
     },
     {
         category: "Frontend & Mobile",
+        figure: "M8 12H68Q71 12 71 15V84Q71 87 68 87H8Q5 87 5 84V15Q5 12 8 12ZM5 21H71M9 16.5h1.5M13 16.5h1.5M17 16.5h1.5M26 16.5H64M79 32H93Q96 32 96 35V85Q96 88 93 88H79Q76 88 76 85V35Q76 32 79 32ZM83 36h6M82 84h8", // a browser window and a phone
         items: [
             { name: "HTML5", desc: "The structure under every page.", x: 34, y: 77, label: "right", projects: ["tui-portfolio", "multi_user_chat_app"] },
             { name: "CSS", desc: "Layout, themes and motion.", x: 34, y: 60, label: "left", from: "HTML5", projects: ["tui-portfolio", "yildiz-fizyoterapi"] },
@@ -42,6 +51,7 @@ export const skillsData: SkillGroup[] = [
     },
     {
         category: "Backend & Databases",
+        figure: "M16 20C16 7 84 7 84 20C84 33 16 33 16 20V76C16 89 84 89 84 76V20M16 48C16 61 84 61 84 48", // a database
         items: [
             { name: "NodeJS", desc: "JavaScript on the server.", x: 16, y: 76, label: "below", projects: ["subscription-tracker"] },
             { name: "Express.js", desc: "Small, direct HTTP APIs.", x: 16, y: 48, label: "right", from: "NodeJS", projects: ["subscription-tracker"] },
@@ -56,6 +66,7 @@ export const skillsData: SkillGroup[] = [
     },
     {
         category: "AI & Robotics",
+        figure: "M50 88L24 68V30H76V68ZM50 30V18M46 12h8v6h-8ZM34 42h10v9H34ZM56 42h10v9H56ZM42 64h16M24 42h-5v14h5M76 42h5v14h-5", // a robot head
         items: [
             { name: "PyTorch", desc: "Training and running neural networks.", x: 50, y: 88, label: "right", projects: ["NLP_lora_finetuning", "NLP_insurance_agent"] },
             { name: "Hugging Face", desc: "Open models, fine-tuned with LoRA.", x: 24, y: 68, label: "left", from: "PyTorch", projects: ["NLP_lora_finetuning", "NLP_insurance_agent"] },
@@ -67,18 +78,20 @@ export const skillsData: SkillGroup[] = [
     {
         category: "Game Dev & XR",
         items: [
-            { name: "Unity", desc: "3D, AR and interactive scenes.", x: 71, y: 38, from: "Raylib", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
-            { name: "Raylib", desc: "A game written from scratch in C.", x: 29, y: 38, projects: ["raylib-blockblast"] },
+            { name: "Unity", desc: "3D, AR and interactive scenes.", x: 64, y: 28, from: "Raylib", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
+            { name: "Raylib", desc: "A game written from scratch in C.", x: 36, y: 74, label: "right", projects: ["raylib-blockblast"] },
         ],
     },
     {
         category: "Systems & Tools",
+        figure: tux,
+        ratio: 0.83,
         items: [
-            { name: "Linux", desc: "Daily driver, from Ubuntu to Arch.", x: 50, y: 75, label: "below", projects: ["yayy", "aptt", "yyg-arch-gnome-setup", "paletti"] },
-            { name: "Git", desc: "The history behind every project here.", x: 17, y: 61, label: "left", from: "Linux", projects: ["tui-portfolio"] },
+            { name: "Linux", desc: "Daily driver, from Ubuntu to Arch.", x: 51, y: 76, label: "below", projects: ["yayy", "aptt", "yyg-arch-gnome-setup", "paletti"] },
+            { name: "Git", desc: "The history behind every project here.", x: 35, y: 62, label: "left", from: "Linux", projects: ["tui-portfolio"] },
             { name: "Docker", desc: "The same environment everywhere.", x: 77, y: 69, label: "right", from: "Linux" },
-            { name: "GitHub Actions", desc: "Checks that run on every push.", x: 35, y: 32, label: "left", from: "Git", projects: ["paletti", "yyg-arch-gnome-setup"] },
-            { name: "Jest", desc: "Automated tests for JavaScript.", x: 52, y: 8, from: "GitHub Actions" },
+            { name: "GitHub Actions", desc: "Checks that run on every push.", x: 46, y: 46, label: "left", from: "Git", projects: ["paletti", "yyg-arch-gnome-setup"] },
+            { name: "Jest", desc: "Automated tests for JavaScript.", x: 69, y: 36, label: "right", from: "GitHub Actions" },
         ],
     },
 ];

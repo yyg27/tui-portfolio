@@ -53,7 +53,8 @@ export default function Skills() {
                 <div ref={sky} className={styles.sky} onScroll={onScroll}>
                     {skillsData.map((g, gi) => (
                         <section key={g.category} aria-label={g.category} className={`${styles.tree} ${gi === active ? styles.activeTree : ""}`}>
-                            <div className={styles.canvas}>
+                            <div className={`${styles.canvas} ${g.ratio ? styles.fixedRatio : ""}`} style={{ "--ratio": g.ratio } as CSSProperties}>
+                            {g.figure && <svg className={styles.figure} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={g.figure} /></svg>}
                             <svg className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                                 {g.items.map(s => {
                                     const parent = g.items.find(p => p.name === s.from);
