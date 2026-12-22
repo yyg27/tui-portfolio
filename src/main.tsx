@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client'
 import './styles/variables.css'
 import './styles/globals.css'
 import './styles/typography.css'
-import './index.css'
 import App from './App.tsx'
 
 // the mobile browser bar follows the theme background
