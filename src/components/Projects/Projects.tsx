@@ -70,7 +70,10 @@ export default function Projects() {
     }
 
     const cards = FEATURED_PROJECTS.flatMap(config => {
-        const found = repos.find(r => r.name === config.name);
+        // no answer from GitHub: plain cards that still link to the repos
+        const found = repos.length
+            ? repos.find(r => r.name === config.name)
+            : { name: config.name, description: "", html_url: `https://github.com/yyg27/${config.name}`, language: "", visibility: "public" };
         return found ? [{
             ...found,
             description: config.customDescription || found.description,
@@ -120,7 +123,6 @@ export default function Projects() {
                     </div>
                 </div>
             ))}
-            {cards.length === 0 && <div className={styles.loading}>[ERR] GITHUB_API_UNREACHABLE. See <a href="https://github.com/yyg27" target="_blank" rel="noreferrer">github.com/yyg27</a></div>}
         </section>
         </div>
     );
