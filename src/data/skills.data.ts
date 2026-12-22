@@ -1,4 +1,4 @@
-import { python, tux } from "./figures.ts";
+import { processor, python, tux } from "./figures.ts";
 
 export interface Skill {
     name: string;
@@ -66,13 +66,14 @@ export const skillsData: SkillGroup[] = [
     },
     {
         category: "AI & Robotics",
-        figure: "M50 88L24 68V30H76V68ZM50 30V18M46 12h8v6h-8ZM34 42h10v9H34ZM56 42h10v9H56ZM42 64h16M24 42h-5v14h5M76 42h5v14h-5", // a robot head
+        figure: processor,
+        ratio: 1,
         items: [
-            { name: "PyTorch", desc: "Training and running neural networks.", x: 50, y: 88, label: "right", projects: ["NLP_lora_finetuning", "NLP_insurance_agent"] },
-            { name: "Hugging Face", desc: "Open models, fine-tuned with LoRA.", x: 24, y: 68, label: "left", from: "PyTorch", projects: ["NLP_lora_finetuning", "NLP_insurance_agent"] },
-            { name: "LangChain", desc: "Agents that answer from documents.", x: 24, y: 30, from: "Hugging Face", projects: ["NLP_insurance_agent"] },
-            { name: "MediaPipe", desc: "Real-time hand tracking.", x: 76, y: 68, label: "right", from: "PyTorch", projects: ["AnimalsAR_mediapie"] },
-            { name: "ROS", desc: "A robot that explores on its own.", x: 76, y: 30, from: "MediaPipe", projects: ["eva-unit-01-autonomous-exploration"] },
+            { name: "PyTorch", desc: "Training and running neural networks.", x: 46.5, y: 88.8, label: "right", projects: ["NLP_lora_finetuning", "NLP_insurance_agent"] },
+            { name: "Hugging Face", desc: "Open models, fine-tuned with LoRA.", x: 12, y: 65.3, label: "left", from: "PyTorch", projects: ["NLP_lora_finetuning", "NLP_insurance_agent"] },
+            { name: "LangChain", desc: "Agents that answer from documents.", x: 23.6, y: 11.9, label: "left", from: "Hugging Face", projects: ["NLP_insurance_agent"] },
+            { name: "MediaPipe", desc: "Real-time hand tracking.", x: 88.8, y: 52.2, label: "right", from: "PyTorch", projects: ["AnimalsAR_mediapie"] },
+            { name: "ROS", desc: "A robot that explores on its own.", x: 88.8, y: 24.3, label: "right", from: "MediaPipe", projects: ["eva-unit-01-autonomous-exploration"] },
         ],
     },
     {
