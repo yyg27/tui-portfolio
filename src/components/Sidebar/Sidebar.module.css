@@ -286,6 +286,7 @@
         bottom: calc(64px + env(safe-area-inset-bottom, 0px));
         right: 8px;
         width: 190px;
+        max-height: calc(100dvh - 80px - env(safe-area-inset-bottom, 0px)); /* the list scrolls instead of leaving the screen */
         z-index: 1000;
         margin-bottom: 0;
         box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.7);
