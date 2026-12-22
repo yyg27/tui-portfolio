@@ -177,6 +177,7 @@ A single star from the Skills constellations, used as the tab icon. It switches 
 │
 ├── src/
 │   ├── components/
+│   │   ├── BootScreen/
 │   │   ├── Contact/
 │   │   ├── Home/
 │   │   ├── Icon/
@@ -199,6 +200,7 @@ A single star from the Skills constellations, used as the tab icon. It switches 
 │   │   └── variables.css
 │   │
 │   ├── utils/
+│   │   ├── motion.ts
 │   │   └── storage.ts
 │   │
 │   ├── App.tsx
@@ -220,7 +222,7 @@ A single star from the Skills constellations, used as the tab icon. It switches 
 | `src/components/Terminal/` | The interactive CLI engine |
 | `src/data/` | Centralized website content |
 | `src/styles/` | Global styles and theme variables |
-| `src/utils/` | Small helpers (safe `localStorage` access) |
+| `src/utils/` | Small helpers (safe `localStorage` access, reduced motion check) |
 | `src/App.tsx` | Main application router |
 | `public/` | Static files (Favicon, CV, photo) |
 
