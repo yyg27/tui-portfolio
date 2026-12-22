@@ -25,7 +25,7 @@ The project was built with **React**, **TypeScript**, and **Vite**, focusing on 
 - Sharp SVG Icons: One small icon set for navigation, links, and the theme switcher, no icon library needed.
 - Interactive Terminal: Page routes (`/projects`, `cd skills`, ...), `/theme <name>` (or `random`), `neofetch`, `whoami`, `github`, `linkedin`, `mail`, `cv en`, `cv tr`, `/help` and `clear`, with Tab completion and ↑/↓ command history. Desktop only.
 - Fastfetch Dashboard: System info and portrait presentation.
-- Skill Constellations: Skills drawn as a star map, one constellation per category, laid out automatically from the data file.
+- Skill Constellations: Skill trees inspired by Skyrim, one constellation per category. Turn with ←/→ or a swipe; each star shows the projects that use it.
 - 27 Dynamic Themes: Gruvbox, Nord, Catppuccin, Tokyo Night, Skyrim, Redemption, etc. with instant switching. Dark themes get a CRT-style phosphor glow on text.
 - Custom 404: A shell session with a glitching figlet `404` and links to every page.
 - Live Status: Sidebar uptime counter and the deployed commit hash on the home page.
@@ -115,7 +115,7 @@ src/data/
 This allows all personal portfolio content to be updated without modifying the React components or CSS logic. The following information can be managed from these files:
 
 -   **`system.data.ts`**: Fastfetch system info (Bio, OS, Editor, Shell), also printed by the `neofetch` command; its skill rows come from `skills.data.ts`
--   **`skills.data.ts`**: Skill categories and items; each category becomes a constellation on the Skills page
+-   **`skills.data.ts`**: Skill trees: each skill's star position, the skill it grows from, a short description and its public projects
 -   **`social.data.ts`**: GitHub, LinkedIn, Mail, and CV links (also available as terminal commands)
 -   **`themes.data.ts`**: Theme names shared by the theme menu and the `/theme` command
 -   **`navigation.data.ts`**: Pages shown in the sidebar, the terminal routes, and the 404 page
