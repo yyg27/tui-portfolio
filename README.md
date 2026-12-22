@@ -50,7 +50,7 @@ The project was built with **React**, **TypeScript**, and **Vite**, focusing on 
 
 ### Prerequisites
 
-Make sure you have **Node.js** and **npm** installed.
+Make sure you have **Node.js 22.18+** and **npm** installed.
 
 ### Installation
 
@@ -96,7 +96,7 @@ npm run lint
 
 ### Testing
 
-Run the terminal command tests with:
+Run the terminal command and theme tests with (`npm run build` runs them too):
 
 ```bash
 npm test
