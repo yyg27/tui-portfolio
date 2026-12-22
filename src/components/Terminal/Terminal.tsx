@@ -106,7 +106,7 @@ export default function Terminal() {
             const i = historyIndex + 1;
             setHistoryIndex(i < history.length ? i : -1);
             setInput(i < history.length ? history[i] : "");
-        } else if (e.key === "Tab" && input.trim()) {
+        } else if (e.key === "Tab" && !e.shiftKey && input.trim()) {
             // empty input keeps normal Tab so keyboard users can leave the field
             e.preventDefault();
             const typed = input.trimStart().toLowerCase();
