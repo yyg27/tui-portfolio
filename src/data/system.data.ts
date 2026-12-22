@@ -31,7 +31,7 @@ export const systemInfo = [
         value: "Arch-based Linux, Debian-based Linux",
     },
     // the same groups as the Skills page, so the two never disagree
-    ...skillsData.map(g => ({ label: g.category, value: g.items.map(i => i.name).join(", ") })),
+    ...skillsData.map(g => ({ label: g.category, value: g.items.join(", ") })),
     {
         label: "Editor",
         value: "Visual Studio Code",
