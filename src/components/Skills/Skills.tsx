@@ -249,6 +249,7 @@ function Trees({ active, setActive }: { active: number; setActive: (i: number) =
                                         key={s.name}
                                         {...starProps(s, gi, si)}
                                         aria-pressed={s === skill}
+                                        tabIndex={gi === active ? undefined : -1} // Tab stays in the open tree
                                         onClick={() => { setSelected(s.name); goTo(gi); }}
                                         onFocus={() => setSelected(s.name)}
                                         onMouseEnter={() => { if (gi === active) setSelected(s.name); }}
