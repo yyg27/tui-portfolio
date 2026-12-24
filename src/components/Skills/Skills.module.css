@@ -147,9 +147,20 @@
     font-size: 0.75rem;
 }
 
-/* the drawing only shows up on the way into a tree */
+/* the drawing shows up under the pointer or the keyboard focus, and on the way into a tree */
 .mini .figure {
     stroke-opacity: 0;
+    transition: stroke-opacity 0.3s;
+}
+
+.mini:focus-visible .figure {
+    stroke-opacity: 0.4;
+}
+
+@media (hover: hover) {
+    .mini:hover .figure {
+        stroke-opacity: 0.4;
+    }
 }
 
 /* leaves room for the names beside the outer stars when the columns get narrow */

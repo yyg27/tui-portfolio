@@ -79,6 +79,7 @@ function zoom(sky: HTMLElement, i: number, back: boolean) {
     const backdrop = view.querySelector(`.${styles.backdrop}`)!;
     const drop = view.getBoundingClientRect().y + scrolled - backdrop.getBoundingClientRect().y;
 
+    const figure = tile.querySelector(`.${styles.figure}`);
     const run = (els: Iterable<Element>, far: Keyframe, near: Keyframe) => [...els].map(el => el.animate([far, near], {
         duration: skipIntro ? 0 : ZOOM_MS,
         easing: "ease-in-out",
@@ -93,7 +94,7 @@ function zoom(sky: HTMLElement, i: number, back: boolean) {
         // stars, names and strokes end exactly as big as the tree draws them, so nothing jumps when it takes over
         ...run(tile.querySelectorAll(`.${styles.star}`), {}, { scale: `${1 / kx} ${1 / ky}` }),
         ...run(tile.querySelectorAll(`.${styles.dot}`), {}, { scale: 1 }),
-        ...run(tile.querySelectorAll(`.${styles.figure}`), { strokeOpacity: 0, strokeWidth: 1.5 / k }, { strokeOpacity: 0.4, strokeWidth: 1.5 / k }),
+        ...(figure ? run([figure], { strokeOpacity: getComputedStyle(figure).strokeOpacity }, { strokeOpacity: 0.4, strokeWidth: 1.5 / k }) : []), // already drawn when hovered
         ...run(tile.querySelectorAll("line"), { strokeWidth: 1.2 }, { strokeWidth: 1.2 / k }),
     ];
 }
