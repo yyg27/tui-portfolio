@@ -112,13 +112,16 @@ Website content is centralized in TypeScript data files located in:
 src/data/
 ```
 
-This allows all personal portfolio content to be updated without modifying the React components or CSS logic. The following information can be managed from these files:
+Most content can be updated there without touching the React components or CSS:
 
 -   **`system.data.ts`**: Fastfetch system info (Bio, OS, Editor, Shell), also printed by the `neofetch` command; its skill rows come from `skills.data.ts`
 -   **`skills.data.ts`**: Skill trees: each skill's star position, the skill it grows from, a short description and its public projects
+-   **`figures.ts`**: The drawings behind the skill trees, as SVG paths
 -   **`social.data.ts`**: GitHub, LinkedIn, Mail, and CV links (also available as terminal commands)
 -   **`themes.data.ts`**: Theme names shared by the theme menu and the `/theme` command
 -   **`navigation.data.ts`**: Pages shown in the sidebar, the terminal routes, and the 404 page
+
+The rest sits in its component: the journey entries in `Journey.tsx`, the home page intro in `HeroCard.tsx` and the ID card in `Contact.tsx`.
 
 The list of featured GitHub repositories lives in `src/components/Projects/Projects.tsx` (`FEATURED_PROJECTS`); descriptions are fetched from the GitHub API.
 
@@ -167,55 +170,6 @@ A single star from the Skills constellations, used as the tab icon. It switches 
 
 ## Project Structure
 
-```text
-.
-├── public/
-│   ├── favicon.svg
-│   ├── portrait.jpeg
-│   ├── Yusuf_Yigit_Gultekin_CV_EN.pdf
-│   └── Yusuf_Yigit_Gultekin_CV_TR.pdf
-│
-├── src/
-│   ├── components/
-│   │   ├── BootScreen/
-│   │   ├── Contact/
-│   │   ├── Home/
-│   │   ├── Icon/
-│   │   ├── Journey/
-│   │   ├── Navigation/
-│   │   ├── NotFound/
-│   │   ├── Projects/
-│   │   ├── Sidebar/
-│   │   ├── Skills/
-│   │   └── Terminal/
-│   │
-│   ├── data/
-│   │   ├── navigation.data.ts
-│   │   ├── skills.data.ts
-│   │   ├── social.data.ts
-│   │   ├── system.data.ts
-│   │   └── themes.data.ts
-│   │
-│   ├── styles/
-│   │   └── variables.css
-│   │
-│   ├── utils/
-│   │   ├── motion.ts
-│   │   └── storage.ts
-│   │
-│   ├── App.tsx
-│   └── main.tsx
-│
-├── eslint.config.js
-├── index.html
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── vite.config.ts
-```
-
-### Directory Overview
-
 | Path | Description |
 |---|---|
 | `src/components/` | Reusable UI and layout components |
@@ -257,4 +211,4 @@ GitHub: **[@yyg27](https://github.com/yyg27)**
 ## License
 
 This project is the proprietary property of Yusuf Yiğit Gültekin. All rights reserved. 
-The design, content, and source code may not be reused, copied, or redistributed without permission.
+The design, content, and source code may not be reused, copied, or redistributed without permission. Third-party drawings are listed in `LICENSE`.
