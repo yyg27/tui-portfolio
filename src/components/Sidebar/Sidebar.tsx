@@ -85,10 +85,20 @@ export default function Sidebar({ currentPage, isCollapsed, onToggleCollapse }: 
                 setIsThemeMenuOpen(false);
             }
         };
+        // capture phase: Esc closes the menu only, before the skills page sees it and leaves its tree
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            event.stopPropagation();
+            setIsThemeMenuOpen(false);
+        };
         if (isThemeMenuOpen) {
             document.addEventListener('mousedown', handleClickOutside);
+            document.addEventListener('keydown', handleEscape, true);
         }
-        return () => document.removeEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleEscape, true);
+        };
     }, [isThemeMenuOpen]);
     
     const renderThemeBtn = (theme: string) => {
