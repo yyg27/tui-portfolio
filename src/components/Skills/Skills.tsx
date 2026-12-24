@@ -188,14 +188,22 @@ function Trees({ active, setActive }: { active: number; setActive: (i: number) =
     const group = skillsData[active];
     const skill = group.items.find(s => s.name === selected);
 
+    // the tree being scrolled to: a quick second press counts from here, not from the one still on screen
+    const heading = useRef(active);
+    const settled = useRef<ReturnType<typeof setTimeout>>(undefined);
+
     // the scroll position decides which tree is active, so swipes, keys and buttons all agree
     const treeWidth = () => (sky.current!.firstElementChild as HTMLElement).offsetWidth;
     const onScroll = () => {
         const i = Math.round(sky.current!.scrollLeft / treeWidth());
         if (skillsData[i]) setActive(i); // a resize or an overscroll can point past the trees for a moment
+        clearTimeout(settled.current);
+        settled.current = setTimeout(() => { if (skillsData[i]) heading.current = i; }, 150); // a swipe came to rest
     };
     const goTo = (i: number) => {
-        sky.current!.scrollTo({ left: ((i + skillsData.length) % skillsData.length) * treeWidth() });
+        clearTimeout(settled.current);
+        heading.current = (i + skillsData.length) % skillsData.length;
+        sky.current!.scrollTo({ left: heading.current * treeWidth() });
     };
 
     const firstTree = useEffectEvent(() => active);
@@ -231,7 +239,7 @@ function Trees({ active, setActive }: { active: number; setActive: (i: number) =
             if (e.target instanceof HTMLInputElement && e.target.value) return; // moving the terminal's caret
             e.preventDefault();
             if (e.key === "Escape") backToSky();
-            else goTo(active + (e.key === "ArrowRight" ? 1 : -1));
+            else goTo(heading.current + (e.key === "ArrowRight" ? 1 : -1));
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
@@ -265,9 +273,9 @@ function Trees({ active, setActive }: { active: number; setActive: (i: number) =
             </div>
 
             <div className={styles.caption}>
-                <button onClick={() => goTo(active - 1)} aria-label="Previous constellation">&lt;</button>
+                <button onClick={() => goTo(heading.current - 1)} aria-label="Previous constellation">&lt;</button>
                 <h2>{group.category}</h2>
-                <button onClick={() => goTo(active + 1)} aria-label="Next constellation">&gt;</button>
+                <button onClick={() => goTo(heading.current + 1)} aria-label="Next constellation">&gt;</button>
             </div>
 
             <div className={styles.perk} aria-live="polite">
