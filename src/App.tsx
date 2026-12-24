@@ -75,9 +75,9 @@ function App() {
       const href = link.getAttribute("href");
       if (href?.startsWith("/") && !href.startsWith("//") && link.target !== "_blank") {
         e.preventDefault();
-        if (window.location.pathname !== href) {
+        if (link.href !== window.location.href) {
           window.history.pushState({}, "", href);
-          onPopState();
+          window.dispatchEvent(new PopStateEvent("popstate")); // the skills page listens too, for its #tree
         }
       }
     };

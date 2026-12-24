@@ -34,7 +34,7 @@ export default function Terminal() {
     const executeCommand = useCallback((raw: string) => {
         const cmd = raw.trim().toLowerCase();
         if (Object.hasOwn(routes, cmd)) {
-            if (window.location.pathname !== routes[cmd]) {
+            if (window.location.pathname + window.location.hash !== routes[cmd]) { // the hash is an open skill tree
                 window.history.pushState({}, "", routes[cmd]);
                 window.dispatchEvent(new PopStateEvent("popstate"));
             }

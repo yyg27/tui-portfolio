@@ -41,10 +41,53 @@
     font-size: 0.85rem;
 }
 
+.subtitle button {
+    padding: 0.2rem 1rem;
+    margin: -0.2rem 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.subtitle button:hover {
+    color: var(--accent);
+}
+
 .stage {
     position: relative;
     overflow: hidden;
-    /* the sky fades out instead of ending in a hard edge */
+}
+
+.view {
+    display: grid;
+}
+
+.backdrop,
+.content {
+    grid-area: 1 / 1;
+    position: relative;
+    min-width: 0;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+/* the same height behind the sky and a tree; on phones it stays on screen while the sky scrolls */
+.backdrop {
+    position: sticky;
+    top: 0;
+    height: calc(50vh + 150px); /* less than either view needs, so it never adds scrolling */
+    overflow: hidden;
+}
+
+/* the sky fades out instead of ending in a hard edge */
+.fading,
+.backdrop {
     mask: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent);
     mask-composite: intersect;
 }
@@ -56,7 +99,7 @@
     background:
         radial-gradient(ellipse 38% 55% at 38% 45%, color-mix(in srgb, var(--heading) 20%, transparent), transparent),
         radial-gradient(ellipse 34% 48% at 64% 60%, color-mix(in srgb, var(--accent-2, var(--accent)) 14%, transparent), transparent);
-    transform: translateX(calc((2.5 - var(--active)) * 2.5%));
+    transform: translateX(calc((2.5 - var(--active, 2.5)) * 2.5%));
     transition: transform 0.8s ease-out;
     will-change: transform; /* own layer: without it a selected star flashes a light square in Chromium */
 }
@@ -66,6 +109,90 @@
     border-radius: 50%;
     background: var(--muted);
     opacity: 0.6;
+}
+
+/* the sky with every constellation: at most 3 columns, so 6 always fill whole rows */
+.overview {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 280px), calc((100% - 2 * var(--space-md)) / 3)), 1fr));
+    gap: var(--space-md);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-lg) 0 var(--space-sm);
+    transform-origin: 0 0; /* for the zoom */
+}
+
+.mini {
+    --h: clamp(170px, 22vh, 260px);
+    display: grid;
+    grid-template-rows: var(--h) auto auto;
+    align-items: center;
+    text-align: center;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.mini h2 {
+    margin-top: calc(var(--space-sm) + 0.4rem); /* clears a name under the lowest star */
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-2, var(--accent));
+}
+
+.mini p {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* the drawing only shows up on the way into a tree */
+.mini .figure {
+    stroke-opacity: 0;
+}
+
+/* the tree's own stars, shrunk; zoom() grows them back */
+.mini .star {
+    scale: 0.765;
+}
+
+.mini .dot {
+    scale: 0.76;
+}
+
+.mini:hover h2,
+.mini:focus-visible h2 {
+    color: var(--hover, var(--accent));
+}
+
+.mini:hover .lines line,
+.mini:focus-visible .lines line {
+    stroke: var(--hover, var(--accent));
+}
+
+.meteorLayer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* one streak every 20s, visible for about a second */
+.meteor {
+    position: absolute;
+    top: 8%;
+    left: 5%;
+    width: 140px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent));
+    opacity: 0;
+    animation: shoot 20s linear 6s infinite;
+}
+
+@keyframes shoot {
+    0% { opacity: 0; transform: translate(0, 0) rotate(18deg); }
+    1% { opacity: 1; }
+    5%, 100% { opacity: 0; transform: translate(min(60vw, 700px), 230px) rotate(18deg); }
 }
 
 /* native scroll snapping does the swiping; the padding centres a tree and lets its neighbours peek in */
@@ -78,11 +205,18 @@
     scroll-behavior: smooth;
 }
 
+.target {
+    position: absolute;
+    inset: 0 0 auto;
+    visibility: hidden;
+}
+
 .tree {
     display: grid;
     align-items: center;
     flex: 0 0 100%;
-    height: clamp(320px, 50vh, 560px);
+    --h: calc(clamp(320px, 50vh, 560px) - 14px);
+    height: calc(var(--h) + 14px);
     padding-top: 14px; /* room for the names of the highest stars */
     scroll-snap-align: center;
     opacity: 0.22;
@@ -100,7 +234,7 @@
     position: relative;
     width: 100%;
     height: 100%;
-    max-width: calc((clamp(320px, 50vh, 560px) - 14px) * var(--ratio, 1.35));
+    max-width: calc(var(--h) * var(--ratio, 1.35)); /* --h: the height it may fill, from .tree or .mini */
     margin: 0 auto;
 }
 
@@ -300,6 +434,8 @@
     }
     .stage {
         margin-inline: calc(-1 * var(--space-sm)); /* edge to edge */
+    }
+    .fading {
         mask: none; /* labels reach the edges here */
     }
     .sky {
@@ -307,6 +443,9 @@
     }
     .star {
         font-size: 0.7rem;
+    }
+    .mini .star {
+        scale: 0.93;
     }
     .caption {
         gap: 0;

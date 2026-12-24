@@ -25,7 +25,7 @@ The project was built with **React**, **TypeScript**, and **Vite**, focusing on 
 - Sharp SVG Icons: One small icon set for navigation, links, and the theme switcher, no icon library needed.
 - Interactive Terminal: Page routes (`/projects`, `cd skills`, ...), `/theme <name>` (or `random`), `neofetch`, `whoami`, `github`, `linkedin`, `mail`, `cv en`, `cv tr`, `/help` and `clear`, with Tab completion and ↑/↓ command history. Desktop only.
 - Fastfetch Dashboard: System info and portrait presentation.
-- Skill Constellations: Skill trees inspired by Skyrim, one constellation per category. Turn with ←/→ or a swipe; each star shows the projects that use it.
+- Skill Constellations: Skill trees inspired by Skyrim, one constellation per category. The page opens on the whole sky; pick a constellation to zoom into its tree (`/skills#ai-robotics`), turn with ←/→ or a swipe, go back with Esc. Each star shows the projects that use it.
 - 27 Dynamic Themes: Gruvbox, Nord, Catppuccin, Tokyo Night, Skyrim, Redemption, etc. with instant switching. Dark themes get a CRT-style phosphor glow on text.
 - Custom 404: A shell session with a glitching figlet `404` and links to every page.
 - Live Status: Sidebar uptime counter and the deployed commit hash on the home page.

@@ -23,6 +23,7 @@ main{
 /* the one visible scrollbar: shows page position, themed instead of the OS default */
 main.main {
     scrollbar-width: thin;
+    scrollbar-gutter: stable; /* a page that starts to scroll must not shift sideways */
     scrollbar-color: var(--accent) var(--surface);
 }
 
