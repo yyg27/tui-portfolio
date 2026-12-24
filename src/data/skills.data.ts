@@ -1,4 +1,4 @@
-import { pickaxe, processor, python, tux } from "./figures.ts";
+import { globe, pickaxe, processor, tux } from "./figures.ts";
 
 export interface Skill {
     name: string;
@@ -24,16 +24,16 @@ export interface SkillGroup {
 export const skillsData: SkillGroup[] = [
     {
         category: "Languages",
-        figure: python,
+        figure: globe,
         ratio: 1,
         items: [
-            { name: "C", desc: "Close to the metal, where it all starts.", x: 61, y: 81, label: "right", projects: ["raylib-blockblast"] },
-            { name: "C#", desc: "Game and AR logic in Unity.", x: 38, y: 74, label: "left", from: "C", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
-            { name: "Python", desc: "Tools, networking and machine learning.", x: 38, y: 18, from: "C", projects: ["paletti", "custom_transport_protocol", "network_toolkit_and_rps_game", "multi_user_chat_app", "nasa-daily-cosmos"] },
-            { name: "JavaScript", desc: "The language of the web, front and back.", x: 78, y: 60, label: "right", from: "C", projects: ["subscription-tracker", "paletti"] },
-            { name: "TypeScript", desc: "JavaScript that catches mistakes early.", x: 82, y: 38, from: "JavaScript", projects: ["tui-portfolio", "yildiz-fizyoterapi"] },
-            { name: "PHP", desc: "Server-side web development.", x: 60, y: 38, from: "JavaScript" },
-            { name: "Bash", desc: "Scripts that set up and drive Linux systems.", x: 18, y: 48, label: "below", from: "Python", projects: ["yayy", "aptt", "yyg-arch-gnome-setup"] },
+            { name: "C", desc: "Close to the metal, where it all starts.", x: 44, y: 86, label: "below", projects: ["raylib-blockblast"] },
+            { name: "C#", desc: "Game and AR logic in Unity.", x: 18, y: 68, label: "left", from: "C", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
+            { name: "Python", desc: "Tools, networking and machine learning.", x: 34, y: 44, label: "left", from: "C", projects: ["paletti", "custom_transport_protocol", "network_toolkit_and_rps_game", "multi_user_chat_app", "nasa-daily-cosmos"] },
+            { name: "JavaScript", desc: "The language of the web, front and back.", x: 66, y: 56, label: "right", from: "C", projects: ["subscription-tracker", "paletti"] },
+            { name: "TypeScript", desc: "JavaScript that catches mistakes early.", x: 62, y: 20, label: "right", from: "JavaScript", projects: ["tui-portfolio", "yildiz-fizyoterapi"] },
+            { name: "PHP", desc: "Server-side web development.", x: 84, y: 36, label: "right", from: "JavaScript" },
+            { name: "Bash", desc: "Scripts that set up and drive Linux systems.", x: 26, y: 16, label: "left", from: "Python", projects: ["yayy", "aptt", "yyg-arch-gnome-setup"] },
         ],
     },
     {
