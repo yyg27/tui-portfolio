@@ -1,4 +1,4 @@
-import { crowbar, processor, python, tux } from "./figures.ts";
+import { pickaxe, processor, python, tux } from "./figures.ts";
 
 export interface Skill {
     name: string;
@@ -78,11 +78,11 @@ export const skillsData: SkillGroup[] = [
     },
     {
         category: "Game Dev & XR",
-        figure: crowbar, // a nod to Half-Life
+        figure: pickaxe, // a nod to Minecraft
         ratio: 1,
         items: [
-            { name: "Unity", desc: "3D, AR and interactive scenes.", x: 81.5, y: 6, label: "left", from: "Raylib", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
-            { name: "Raylib", desc: "A game written from scratch in C.", x: 4, y: 96, label: "right", projects: ["raylib-blockblast"] },
+            { name: "Unity", desc: "3D, AR and interactive scenes.", x: 88.1, y: 15.4, label: "left", from: "Raylib", projects: ["AnimalsAR_mediapie", "PlanetsAR"] },
+            { name: "Raylib", desc: "A game written from scratch in C.", x: 11.9, y: 91.5, label: "right", projects: ["raylib-blockblast"] },
         ],
     },
     {
