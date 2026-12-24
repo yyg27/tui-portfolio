@@ -58,6 +58,7 @@
 .stage {
     position: relative;
     overflow: hidden;
+    margin-inline: calc(-1 * var(--space-md)); /* over the page's padding: room for long names at the edges */
 }
 
 .view {
@@ -117,14 +118,14 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 280px), calc((100% - 2 * var(--space-md)) / 3)), 1fr));
     gap: var(--space-md);
-    max-width: 1200px;
+    max-width: 1500px;
     margin: 0 auto;
-    padding: var(--space-lg) 0 var(--space-sm);
+    padding: var(--space-lg) var(--space-md) var(--space-sm);
     transform-origin: 0 0; /* for the zoom */
 }
 
 .mini {
-    --h: clamp(170px, 22vh, 260px);
+    --h: clamp(180px, 26vh, 320px);
     display: grid;
     grid-template-rows: var(--h) auto auto;
     align-items: center;
@@ -135,7 +136,7 @@
 
 .mini h2 {
     margin-top: calc(var(--space-sm) + 0.4rem); /* clears a name under the lowest star */
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--accent-2, var(--accent));
@@ -153,20 +154,22 @@
 
 /* leaves room for the names beside the outer stars when the columns get narrow */
 .mini .canvas {
-    max-width: min(calc(var(--h) * var(--ratio, 1.35)), calc(147% - 235px));
+    max-width: min(calc(var(--h) * var(--ratio, 1.35)), calc(147% - 200px));
 }
 
 .mini .fixedRatio {
-    max-width: min(calc(var(--h) * var(--ratio)), calc(123% - 240px)); /* longer names, closer to the edge */
+    max-width: min(calc(var(--h) * var(--ratio)), calc(123% - 205px)); /* longer names, closer to the edge */
 }
 
 /* the tree's own stars, shrunk; zoom() grows them back */
 .mini .star {
-    scale: 0.765;
+    scale: 0.9;
 }
 
-.mini .dot {
-    scale: 0.76;
+@media (min-width: 1700px) {
+    .mini .star {
+        scale: 1;
+    }
 }
 
 .mini:hover h2,
@@ -453,8 +456,18 @@
     .star {
         font-size: 0.7rem;
     }
+    .overview {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        padding-inline: 0;
+    }
     .mini .star {
-        scale: 0.93;
+        scale: 1;
+    }
+    .mini .canvas {
+        max-width: min(calc(var(--h) * var(--ratio, 1.35)), calc(147% - 252px));
+    }
+    .mini .fixedRatio {
+        max-width: min(calc(var(--h) * var(--ratio)), calc(123% - 246px));
     }
     .caption {
         gap: 0;
