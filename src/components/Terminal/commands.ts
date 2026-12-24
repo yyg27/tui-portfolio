@@ -13,7 +13,10 @@ for (const { label, href } of navigationItems) {
     routes[`/${page}`] = routes[page] = routes[`cd ${page}`] = routes[`cd /${page}`] = href;
 }
 
-export const completions = [...new Set([...Object.keys(routes), "/help", "clear", "neofetch", "whoami", ...linkCommands, ...[...themes, "random"].map(t => `/theme ${t}`)])];
+export const completions = [...new Set([...Object.keys(routes), "/help", "help", "clear", "neofetch", "whoami", ...linkCommands, ...[...themes, "random"].flatMap(t => [`/theme ${t}`, `theme ${t}`])])];
+
+// "/clear" is "clear" and "cd projects/" is "cd projects"; a lone "/" stays
+export const normalize = (raw: string) => raw.trim().toLowerCase().replace(/(?<=\S)\/+$/, "").replace(/^\/(?=\w)/, "");
 
 export function commonPrefix(words: string[]) {
     return words.reduce((a, b) => {

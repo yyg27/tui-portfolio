@@ -4,7 +4,7 @@ import { themes as validThemes } from "../../data/themes.data";
 import { navigationItems } from "../../data/navigation.data";
 import { systemInfo } from "../../data/system.data";
 import { writeStorage } from "../../utils/storage";
-import { links, linkCommands, routes, completions, commonPrefix } from "./commands";
+import { links, linkCommands, routes, completions, commonPrefix, normalize } from "./commands";
 
 const HELP_MESSAGE = [
     "AVAILABLE COMMANDS:",
@@ -32,20 +32,20 @@ export default function Terminal() {
     const [historyIndex, setHistoryIndex] = useState(-1); // -1: not browsing history
 
     const executeCommand = useCallback((raw: string) => {
-        const cmd = raw.trim().toLowerCase();
+        const cmd = normalize(raw);
         if (Object.hasOwn(routes, cmd)) {
             if (window.location.pathname + window.location.hash !== routes[cmd]) { // the hash is an open skill tree
                 window.history.pushState({}, "", routes[cmd]);
                 window.dispatchEvent(new PopStateEvent("popstate"));
             }
             setOutput(null);
-        } else if (cmd === "/help" || cmd === "help") {
+        } else if (cmd === "help") {
             setOutput(HELP_MESSAGE);
         } else if (cmd === "toggle-help") {
             setOutput(prev => prev ? null : HELP_MESSAGE);
         } else if (cmd === "clear") {
             setOutput(null);
-        } else if (cmd === "/theme" || cmd.startsWith("/theme ")) {
+        } else if (cmd === "theme" || cmd.startsWith("theme ")) {
             let themeName = cmd.split(/\s+/)[1];
             if (themeName === "random") {
                 const others = window.randomThemes.filter(t => t !== document.documentElement.getAttribute("data-theme"));
@@ -72,7 +72,7 @@ export default function Terminal() {
             else window.open(href, "_blank", "noopener");
             setOutput(`[SYS] Opening ${href.replace(/^(https?:\/\/(www\.)?|mailto:)/, "")}`);
         } else if (cmd) {
-            setOutput(`command not found: ${cmd}. Type /help for available commands.`);
+            setOutput(`command not found: ${raw.trim()}. Type /help for available commands.`);
         }
     }, []);
 
