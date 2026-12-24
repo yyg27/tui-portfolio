@@ -121,7 +121,7 @@ export default function Terminal() {
     };
 
     return (
-        <div className={styles.terminal}>
+        <div className={styles.terminal} aria-live="polite">
             {output && (
                 <div className={styles.output}>
                     {/* key replays the line-by-line print for each new output */}
