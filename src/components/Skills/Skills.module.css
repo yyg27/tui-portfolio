@@ -151,6 +151,15 @@
     stroke-opacity: 0;
 }
 
+/* leaves room for the names beside the outer stars when the columns get narrow */
+.mini .canvas {
+    max-width: min(calc(var(--h) * var(--ratio, 1.35)), calc(147% - 235px));
+}
+
+.mini .fixedRatio {
+    max-width: min(calc(var(--h) * var(--ratio)), calc(123% - 240px)); /* longer names, closer to the edge */
+}
+
 /* the tree's own stars, shrunk; zoom() grows them back */
 .mini .star {
     scale: 0.765;
