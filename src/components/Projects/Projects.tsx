@@ -48,7 +48,8 @@ export default function Projects() {
 
     useEffect(() => {
         if (repos) return;
-        fetch("https://api.github.com/users/yyg27/repos?per_page=100")
+        // a stalled connection ends in the plain cards too
+        fetch("https://api.github.com/users/yyg27/repos?per_page=100", { signal: AbortSignal.timeout(6000) })
             .then(res => res.ok ? res.json() : Promise.reject(res))
             .then(data => {
                 if (!Array.isArray(data)) return setRepos([]);
