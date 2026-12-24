@@ -19,7 +19,7 @@ export default function Navigation({ currentPage, isCollapsed = false }: { curre
                                 className={active ? styles.active : ''}
                             >
                                 <span className={styles.navIcon}><Icon name={item.icon} /></span>
-                                {!isCollapsed && <span className={styles.navText}>{item.label}</span>}
+                                <span className={styles.navText}>{item.label}</span>
                             </a>
                         </li>
                     );

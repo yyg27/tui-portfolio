@@ -38,8 +38,14 @@
     font-size: 1.05rem;
 }
 
-.collapsed .navIcon {
-    font-size: 1.3rem;
+/* the phone tab bar keeps its labels: it has no button to expand a collapsed sidebar */
+@media (min-width: 769px) {
+    .collapsed .navIcon {
+        font-size: 1.3rem;
+    }
+    .collapsed .navText {
+        display: none;
+    }
 }
 
 @media (max-width: 768px) {
