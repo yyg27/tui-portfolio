@@ -150,7 +150,14 @@ function Sky({ from, to, onArrive }: { from: number; to: number; onArrive: () =>
     useLayoutEffect(() => {
         if (to < 0) return;
         const moves = zoom(sky.current!, to, false);
-        moves[0].onfinish = arrive;
+        moves[0].onfinish = () => {
+            // the tree opens scrolled to the top: a title that was out of view fades in
+            const main = sky.current!.closest("main")!;
+            [main.firstElementChild!, main.querySelector(`.${styles.header}`)!]
+                .filter(el => el.getBoundingClientRect().bottom <= 0)
+                .forEach(el => el.animate(FADE, 350));
+            arrive();
+        };
         return () => moves.forEach(m => m.cancel());
     }, [to]);
 
